@@ -72,6 +72,14 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btn.gh{background:transparent;color:#eef5f2;border:2px solid rgba(255,255,255,.28);font-weight:600}
 .log[hidden]{display:none}
+.table{position:relative}
+.corner{position:absolute;top:max(14px,env(safe-area-inset-top));z-index:2;display:flex;gap:8px}
+.corner.tl{left:max(16px,2vw)}.corner.tr{right:max(16px,2vw)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:15px}
+.ico{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.28);background:rgba(0,0,0,.18);color:#eef5f2;display:grid;place-items:center;padding:0}
+.ico:hover,.btn.sm:hover{border-color:rgba(255,255,255,.55)}
+.ico svg{width:24px;height:24px}
+@media(max-width:900px){.table{padding-top:80px}}
 .screen{position:fixed;inset:0;z-index:6;background:var(--bg);color:var(--ink);overflow:auto;display:none}.screen.show{display:block}
 .rh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}.rh h2{margin:0!important}
 .table{min-height:100vh}
@@ -119,6 +127,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </head>
 <body>
 <section class="band table">
+ <div class="corner tl"><button class="btn gh sm" id="showlog" aria-expanded="false">Prikaži poteze</button><button class="btn gh sm" id="showrules">Pravila igre</button></div>
+ <button class="corner tr ico" id="mute" aria-pressed="false" aria-label="Isključi zvuk" title="Isključi zvuk"></button>
  <div class="wrap">
   <div class="game">
    <div class="boardbox">
@@ -133,7 +143,6 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
      <button class="btn gh" id="resign">Predaj</button>
      <button class="btn gh" id="new">Nova igra</button>
     </div>
-    <div class="acts"><button class="btn gh" id="showlog" aria-expanded="false">Prikaži poteze</button><button class="btn gh" id="showrules">Pravila igre</button><button class="btn gh" id="mute" aria-pressed="false">Zvuk: uključen</button></div>
     <div class="log" id="logbox" hidden><ol id="log"></ol></div>
    </div>
   </div>
@@ -223,7 +232,9 @@ function sfx(n){if(muted)return;try{AC=AC||new (window.AudioContext||window.webk
 function sfxReveal(hits){sfx('reveal');if(!hits.length)return;const me=S.human,mine=hits.filter(x=>x===me).length;
  setTimeout(()=>sfx(mine*2>=hits.length&&mine?'good':'bad'),420)}
 function sfxEnd(win){setTimeout(()=>sfx(!win?'draw':win===S.human?'win':'lose'),S.hits.length?950:350)}
-function muteLabel(){$('mute').textContent=muted?'Zvuk: isključen':'Zvuk: uključen';$('mute').setAttribute('aria-pressed',String(muted))}
+function muteLabel(){const b=$('mute'),t=muted?'Uključi zvuk':'Isključi zvuk';
+ b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.5 5.5a9 9 0 0 1 0 13"/>'}</svg>`;
+ b.setAttribute('aria-pressed',String(muted));b.setAttribute('aria-label',t);b.title=t}
 
 // ---- pravila ----
 function allowed(st,col,k){
