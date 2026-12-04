@@ -133,7 +133,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
      <button class="btn gh" id="resign">Predaj</button>
      <button class="btn gh" id="new">Nova igra</button>
     </div>
-    <div class="acts"><button class="btn gh" id="showlog" aria-expanded="false">Prikaži poteze</button><button class="btn gh" id="showrules">Pravila igre</button></div>
+    <div class="acts"><button class="btn gh" id="showlog" aria-expanded="false">Prikaži poteze</button><button class="btn gh" id="showrules">Pravila igre</button><button class="btn gh" id="mute" aria-pressed="false">Zvuk: uključen</button></div>
     <div class="log" id="logbox" hidden><ol id="log"></ol></div>
    </div>
   </div>
@@ -196,6 +196,35 @@ const svg=(col,k)=>{const f=col==='W'?'#f7f5ef':'#141414',st=col==='W'?'#111':'#
 
 let S=null, cfg={mode:'ai',color:'R',lvl:'hard'};
 
+
+// ---- zvuk (generiran u pregledniku, bez datoteka) ----
+let AC=null,muted=localStorage.getItem('naslijepo-mute')==='1';
+function tone(f,t0,d,type='sine',v=.18,f2){const c=AC,o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;
+ o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)}
+function noise(t0,d,v=.12,hp=800){const c=AC,n=c.sampleRate*d,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);
+ for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime+t0;
+ s.buffer=b;f.type='highpass';f.frequency.value=hp;g.gain.value=v;s.connect(f).connect(g).connect(c.destination);s.start(t)}
+const SFX={
+ place:()=>{tone(520,0,.07,'triangle',.14);noise(0,.03,.05,2500)},
+ pick:()=>tone(760,0,.05,'sine',.08),
+ send:()=>{tone(440,0,.09,'triangle',.14);tone(660,.07,.12,'triangle',.14)},
+ reveal:()=>{noise(0,.28,.09,600);tone(300,0,.25,'sine',.06,620)},
+ good:()=>{tone(660,0,.12,'square',.07);tone(990,.09,.22,'square',.07)},
+ bad:()=>{tone(330,0,.16,'sawtooth',.07,250);tone(220,.12,.26,'sawtooth',.07,170)},
+ win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,i===3?.5:.16,'triangle',.16)),
+ lose:()=>[392,330,262].forEach((f,i)=>tone(f,i*.18,i===2?.55:.2,'triangle',.14)),
+ draw:()=>{tone(440,0,.2,'triangle',.13);tone(440,.25,.3,'triangle',.13)},
+ join:()=>{tone(587,0,.1,'sine',.14);tone(880,.1,.2,'sine',.14)},
+};
+function sfx(n){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();SFX[n]()}catch(e){}}
+// zvuk otkrivanja poteza, pa bod za mene ili protivnika
+function sfxReveal(hits){sfx('reveal');if(!hits.length)return;const me=S.human,mine=hits.filter(x=>x===me).length;
+ setTimeout(()=>sfx(mine*2>=hits.length&&mine?'good':'bad'),420)}
+function sfxEnd(win){setTimeout(()=>sfx(!win?'draw':win===S.human?'win':'lose'),S.hits.length?950:350)}
+function muteLabel(){$('mute').textContent=muted?'Zvuk: isključen':'Zvuk: uključen';$('mute').setAttribute('aria-pressed',String(muted))}
+
 // ---- pravila ----
 function allowed(st,col,k){
  if(st.step===0)return all().filter(i=>!st.can[i]);
@@ -253,6 +282,7 @@ function beginMove(){
 }
 function confirm(){
  if(!valid())return;
+ sfx('send');
  if(S.mode==='net'){S.mine={...S.plan};S.sel=null;S.phase='wait';netSend({t:'move',plan:S.mine});render();return}
  S.pend[S.mover]={...S.plan}; S.sel=null;
  if(S.mode==='ai'){S.pend[opp(S.human)]=aiMove(opp(S.human));resolve();return}
@@ -264,6 +294,7 @@ function resolve(){
  const W=S.pend.W,B=S.pend.B,h=clash(W,B);
  S.pos={W,B};S.hits=h.map(x=>x.i);
  for(const x of h){S.score[x.win]++;S.can[x.i]=x.win}
+ setTimeout(()=>sfxReveal(h.map(x=>x.win)),120);
  S.step++;S.pend={};
  const parts=h.map(x=>`sudar na ${lab(x.i)} (${SH[sh(x.kw)]} i ${SH[sh(x.kb)]}): <span class="p">+1 ${NAME[x.win].toLowerCase()}</span>`);
  S.log.unshift(`Korak ${S.step}. Bijeli ${fmt(W)}, crni ${fmt(B)}${parts.length?'; '+parts.join('; '):''}`);
@@ -274,7 +305,7 @@ function resolve(){
  if(S.mode==='ai'){S.phase='move';beginMove();render();}
  else{S.phase='hand';render();handover();}
 }
-function end(win,why){S.over={win,why};S.phase='over';render();
+function end(win,why){S.over={win,why};S.phase='over';render();sfxEnd(win);
  const sc=`${S.score.W} : ${S.score.B}`;
  let t;if(!win)t='Neriješeno';else if(S.mode==='net')t=win===S.human?'Pobijedio si!':'Protivnik je pobijedio';else if(S.mode==='ai')t=win===S.human?'Pobijedio si!':'Računalo je pobijedilo';else t=`Pobjeđuje ${NAME[win].toLowerCase()}`;
  const g=S;setTimeout(()=>g===S&&ov(`<h2>${t}</h2><p>Rezultat ${sc} (bijeli : crni), ${why}. ${S.last}</p>${S.mode==='net'?netEndBtns():'<button class="btn" data-a="setup">Nova igra</button>'}`),S.hits.length?900:300);
@@ -287,14 +318,14 @@ function clickSq(i){
  if(S.phase!=='move')return;
  if(S.sel&&allowed(S,S.mover,S.sel).includes(i)){place(S.sel,i);return}
  const own=K.find(k=>here(k)===i);
- if(own){S.sel=S.sel===own?null:own;render();return}
+ if(own){S.sel=S.sel===own?null:own;sfx('pick');render();return}
  const un=firstFree();
  if(un&&allowed(S,S.mover,un).includes(i))place(un,i);
 }
 function place(k,i){
  const prev=S.plan[k],o=K.find(x=>x!==k&&S.plan[x]===i);
  if(o)S.plan[o]=(prev!==null&&allowed(S,S.mover,o).includes(prev))?prev:null;
- S.plan[k]=i;
+ S.plan[k]=i;sfx('place');
  S.sel=firstFree();
  render();
 }
@@ -383,6 +414,7 @@ function resignAsk(){
 $('sqs').addEventListener('click',e=>{const b=e.target.closest('.sq');if(b)clickSq(+b.dataset.i)});
 $('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.sel=b.dataset.k;render()}});
 $('ok').addEventListener('click',confirm);
+muteLabel();$('mute').addEventListener('click',()=>{muted=!muted;localStorage.setItem('naslijepo-mute',muted?'1':'0');muteLabel();sfx('pick')});
 $('resign').addEventListener('click',resignAsk);
 $('new').addEventListener('click',setup);
 $('showlog').addEventListener('click',e=>{const b=$('logbox'),h=!b.hidden;b.hidden=h;e.currentTarget.textContent=h?'Prikaži poteze':'Sakrij poteze';e.currentTarget.setAttribute('aria-expanded',String(!h))});
@@ -452,6 +484,8 @@ function netState(g){
  if(old&&!newGame){for(const k of Object.keys(old))delete old[k];S=Object.assign(old,F)}else S=F;
  if(!keep&&phase==='move')beginMove();
  const stepped=!was||was.step!==g.step;
+ if(was&&stepped&&g.step>0&&!newGame)sfxReveal(g.hits.map(i=>g.can[i]));
+ if(was&&was.phase==='lobby'&&phase==='move')sfx('join');
  if(phase==='lobby'){render();netLobby();return}
  if(phase==='over'&&(!was||!was.over)){render();end(g.over.win,g.over.why);return}
  if(phase!=='over'&&(newGame||was.phase==='lobby'))closeOv();
