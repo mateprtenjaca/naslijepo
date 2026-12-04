@@ -23,7 +23,7 @@ socks: dict[str, dict[str, WebSocket]] = {}  # kod -> {boja: socket}
 seen: dict[str, float] = {}
 
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 async def index():
     return FileResponse(INDEX)
 
