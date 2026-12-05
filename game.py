@@ -5,9 +5,6 @@ NC, NR = 7, 5
 N = NC * NR
 K = ("c1", "c2", "t1", "t2")
 COLS = "ABCDEFG"
-NAME = {"W": "Bijeli", "B": "Crni"}
-SH = {"c": "krug", "t": "trokut"}
-SYM = {"c": "○", "t": "△"}
 
 
 def opp(c):
@@ -49,7 +46,7 @@ class Game:
         self.log = []
         self.pend = {}
         self.hits = []
-        self.last = ""
+        self.last = []  # sudari zadnjeg koraka
         self.rematch = set()
 
     # ---- igrači ----
@@ -109,15 +106,15 @@ class Game:
         return all(plan[k] in self.allowed(col, k) for k in K)
 
     def submit(self, col, plan):
-        """Vraća None ako je u redu, inače poruku o grešci."""
+        """Vraća None ako je u redu, inače kod greške (stranica ga prevodi)."""
         if self.over:
-            return "Igra je završena."
+            return "over"
         if not self.ready:
-            return "Protivnik se još nije pridružio."
+            return "notjoined"
         if col in self.pend:
-            return "Potez je već poslan."
+            return "sent"
         if not self.valid(col, plan):
-            return "Potez nije dopušten."
+            return "illegal"
         self.pend[col] = {k: plan[k] for k in K}
         if len(self.pend) == 2:
             self.resolve()
@@ -139,22 +136,16 @@ class Game:
         self.step += 1
         self.pend = {}
 
-        fmt = lambda p: " ".join(SYM[k[0]] + lab(p[k]) for k in K)
-        parts = [f'sudar na {lab(x["i"])} ({SH[x["kw"][0]]} i {SH[x["kb"][0]]}): '
-                 f'<span class="p">+1 {NAME[x["win"]].lower()}</span>' for x in hits]
-        self.log.insert(0, f"Korak {self.step}. Bijeli {fmt(W)}, crni {fmt(B)}"
-                           + ("; " + "; ".join(parts) if parts else ""))
-        self.last = (" ".join(f'Sudar na {lab(x["i"])}: bod za '
-                              f'{"bijelog" if x["win"] == "W" else "crnog"}.' for x in hits)
-                     if hits else "Nema sudara.")
+        # dnevnik i zadnji sudari šalju se kao podaci, a tekst slaže stranica (hrvatski ili engleski)
+        self.log.insert(0, {"s": self.step, "W": W, "B": B, "h": hits})
+        self.last = hits
 
         f, w, b = self.free(), self.score["W"], self.score["B"]
         if w > b + f or b > w + f:
-            self.end("W" if w > b else "B",
-                     f"protivnik ga više ne može stići (preostalo sivih polja: {f})")
+            self.end("W" if w > b else "B", {"k": "reach", "f": f})
         elif not self.has_move("W") or not self.has_move("B"):
             d = w - b
-            self.end("W" if d > 0 else "B" if d < 0 else None, "nema više mjesta za figure")
+            self.end("W" if d > 0 else "B" if d < 0 else None, {"k": "nomove"})
 
     def end(self, win, why):
         self.over = {"win": win, "why": why}
@@ -162,7 +153,7 @@ class Game:
 
     def resign(self, col):
         if not self.over and self.ready:
-            self.end(opp(col), f"{NAME[col].lower()} je predao")
+            self.end(opp(col), {"k": "resign", "c": col})
 
     def view(self, col):
         """Stanje igre kako ga vidi igrač `col` (bez protivnikovog tajnog poteza)."""

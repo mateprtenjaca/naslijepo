@@ -73,7 +73,7 @@ async def ws_endpoint(ws: WebSocket):
         g, tok = game, token
         old = socks.setdefault(game.code, {}).get(color)
         if old is not None and old is not ws:
-            await send(old, {"t": "kicked", "msg": "Partija je otvorena u drugom prozoru."})
+            await send(old, {"t": "kicked", "code": "kicked"})
             try:
                 await old.close()
             except Exception:
@@ -106,9 +106,9 @@ async def ws_endpoint(ws: WebSocket):
                 code = str(msg.get("code", "")).strip().upper()
                 game = games.get(code)
                 if game is None:
-                    await send(ws, {"t": "error", "msg": f"Partija s kodom {code} ne postoji."})
+                    await send(ws, {"t": "error", "code": "nogame", "arg": code})
                 elif game.ready:
-                    await send(ws, {"t": "error", "msg": "Ta partija već ima dva igrača."})
+                    await send(ws, {"t": "error", "code": "full"})
                 else:
                     color = opp(next(iter(game.tokens)))
                     await attach(game, color, game.seat(color))
@@ -117,14 +117,16 @@ async def ws_endpoint(ws: WebSocket):
                 game = games.get(str(msg.get("code", "")).upper())
                 color = game.color_of(msg.get("token")) if game else None
                 if color is None:
-                    await send(ws, {"t": "gone", "msg": "Ta partija više ne postoji."})
+                    await send(ws, {"t": "gone", "code": "gone"})
                 else:
                     await attach(game, color, game.tokens[color])
 
             elif g is None:
-                await send(ws, {"t": "error", "msg": "Nisi u partiji."})
+                await send(ws, {"t": "error", "code": "notin"})
                 continue
 
+            if g is None:  # npr. kriv kod: greška je poslana, čekamo novi pokušaj
+                continue
             col = g.color_of(tok)
             if col is None:
                 continue
@@ -132,7 +134,7 @@ async def ws_endpoint(ws: WebSocket):
                 err = g.submit(col, msg.get("plan"))
                 seen[g.code] = time.time()
                 if err:
-                    await send(ws, {"t": "error", "msg": err})
+                    await send(ws, {"t": "error", "code": err})
                 await broadcast(g)
 
             elif t == "resign":
