@@ -140,6 +140,22 @@ html[lang=hr] .L-en,html[lang=en] .L-hr{display:none!important}
 .side{grid-column:3;width:min(100%,320px);justify-self:start}
 .side .score{grid-template-columns:1fr 1fr}
 @media(max-width:900px){.game{grid-template-columns:minmax(0,1fr)!important;justify-items:center}.boardbox,.side{grid-column:1}.side{width:min(100%,620px);justify-self:center}.side .score{grid-template-columns:1fr 1fr}.status,.fr{text-align:center}.acts{justify-content:center}}
+/* vodič na mobitelu: sve na jednom ekranu */
+@media(max-width:900px){
+body.tut .table{padding-top:calc(max(14px,env(safe-area-inset-top)) + 52px);padding-bottom:10px}
+body.tut .game{gap:10px}
+body.tut .coach{padding:10px 14px;border-radius:12px}
+body.tut .coach .k{font-size:12px}
+body.tut .coach h3{font-size:17px;margin:2px 0 4px}
+body.tut .coach p{font-size:14px;line-height:1.35;margin:0 0 6px}
+body.tut .coach .acts .btn{min-height:38px}
+body.tut .side .score,body.tut .side .status,body.tut #resign,body.tut #new{display:none}
+body.tut .side{gap:0}
+body.tut .tray{margin-top:8px;min-height:0;gap:8px;flex-wrap:nowrap}
+body.tut .tray button{width:48px;height:48px}
+body.tut .tray button svg{width:28px;height:28px}
+body.tut .boardbox{width:min(100%,max(240px,calc((100dvh - var(--ch,200px) - 210px)*1.4)))}
+}
 </style>
 </head>
 <body>
@@ -622,7 +638,7 @@ function tutStart(){netLeave();closeOv();$('title').classList.remove('show');$('
  document.querySelectorAll('.pc').forEach(e=>e.remove());
  S={mode:'tut',human:'W',mover:'W',step:0,pos:{W:empty(),B:empty()},can:{},score:{W:0,B:0},over:null,log:[],pend:{},hits:[],lastH:null,note:'',phase:'view',goal:[]};
  TUT={i:0,done:false,hint:false};tutShow()}
-function tutExit(){TUT=null;$('coach').hidden=true;if(S)S.goal=[]}
+function tutExit(){TUT=null;document.body.classList.remove('tut');$('coach').hidden=true;if(S)S.goal=[]}
 function tutLesson(){const L=LS[TUT.i];TUT.done=false;TUT.hint=false;S.lastH=null;S.hits=[];
  if(L.ok){
   if(L.fresh){S.step=0;S.pos={W:empty(),B:empty()};S.can={}}
@@ -630,13 +646,13 @@ function tutLesson(){const L=LS[TUT.i];TUT.done=false;TUT.hint=false;S.lastH=nul
   S.goal=(L.goal||[]).map(Q);S.phase='move';beginMove();
  } else {S.phase='view';S.goal=[]}
  tutShow()}
-function tutShow(){const L=LS[TUT.i],X=LT(L),c=$('coach');c.hidden=false;
+function tutShow(){const L=LS[TUT.i],X=LT(L),c=$('coach');c.hidden=false;document.body.classList.toggle('tut',!L.last);
  const txt=TUT.done?X.after(TUT.h):X.x;
  let btn='';
  if(!L.ok)btn=L.last?`<button class="btn" data-t="ai">${T('tutAi')}</button>${GH} data-t="menu">${T('menu')}</button>`:`<button class="btn" data-t="next">${T('tutGo')}</button>`;
  else if(TUT.done)btn=`<button class="btn" data-t="next">${T('tutNext')}</button>`;
  c.innerHTML=`<div class="k"><span>${T('tutK',TUT.i+1,LS.length)}</span>${L.last?'':`<button class="x" data-t="menu">${T('tutExit')}</button>`}</div><h3>${X.t}</h3><p>${txt}</p>${TUT.hint&&!TUT.done?`<p class="hint">${X.hint}</p>`:''}${btn?`<div class="acts">${btn}</div>`:''}`;
- render();const b=c.querySelector('.btn');b&&b.focus({preventScroll:true})}
+ render();document.body.style.setProperty('--ch',c.offsetHeight+'px');const b=c.querySelector('.btn');b&&b.focus({preventScroll:true})}
 function tutConfirm(){const L=LS[TUT.i];
  if(!L.ok()){TUT.hint=true;beginMove();tutShow();return}
  TUT.hint=false;S.pend.W={...S.plan};S.pend.B=L.black();S.sel=null;S.goal=[];resolve()}
