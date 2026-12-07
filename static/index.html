@@ -131,6 +131,16 @@ html[lang=hr] .L-en,html[lang=en] .L-hr{display:none!important}
 .ex div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center}
 .ex svg{width:64px;height:30px;flex:none}
 .note{font-size:14px;color:var(--mute);margin-top:26px}
+.sq.zW{background:#cdcdcd}.sq.zB{background:#7a7a7a}.sq.zB .lb{color:rgba(255,255,255,.5)}
+.sq.pk{box-shadow:inset 0 0 0 4px #35c27e;cursor:pointer}
+.sq.xs{box-shadow:inset 0 0 0 4px #e0372b}
+.status .warn{color:#ffb4a3;font-weight:700}
+.duel{display:flex;gap:4px;background:#3b3b3b;padding:4px;border-radius:4px;width:max-content;margin:6px auto 14px}
+.dq{width:96px;height:96px;background:#cdcdcd;display:flex;align-items:center;justify-content:center;gap:2px}.dq.dk{background:#7a7a7a}
+.dp{width:44px;height:44px}.dp svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.seg.dsel{justify-content:center}.seg.dsel button{width:76px;height:76px;display:grid;place-items:center;background:#a8a8a8;border-color:#a8a8a8}
+.seg.dsel button[aria-pressed=true]{border-color:var(--acc);background:#a8a8a8;box-shadow:0 0 0 3px var(--acc)}
+.seg.dsel button svg{width:44px;height:44px;overflow:visible}
 @media(prefers-reduced-motion:reduce){.pc{transition:none}.sq.hit{animation:none;outline:3px solid var(--acc)}}
 
 /* ploča u sredini, rezultati desno */
@@ -187,48 +197,68 @@ body.tut .boardbox{width:min(100%,max(240px,calc((100dvh - var(--ch,200px) - 210
  <div class="band"><div class="rules">
   <div class="rh"><h2><span class="L-hr">Pravila igre</span><span class="L-en" lang="en">Rules</span></h2><div class="acts"><button class="btn gh" style="color:var(--ink);border-color:var(--line)" id="rulestut"><span class="L-hr">Isprobaj vodič</span><span class="L-en" lang="en">Try the tutorial</span></button><button class="btn" id="closerules"><span class="L-hr">Natrag na igru</span><span class="L-en" lang="en">Back to game</span></button></div></div>
   <div class="L-hr">
-  <p>Igraš protiv računala ili online protiv prijatelja, na ploči od 35 sivih polja (7 stupaca, 5 redova). Svatko ima dva kruga i dva trokuta: jedan igra bijelim, drugi crnim figurama. Boju možeš izabrati ili je dobiti nasumično.</p>
-  <h3>Potezi</h3>
+  <p>Igraš protiv računala ili online protiv prijatelja, na ploči od 35 polja (7 stupaca, 5 redova). Svatko ima dva kruga i dva trokuta: jedan igra bijelim, drugi crnim figurama. Cilj je osvojiti više polja od protivnika.</p>
+  <h3>Koraci</h3>
   <ul>
-   <li>Igra teče u koracima. U svakom koraku oba igrača tajno odaberu potez, a figure se otkrivaju tek kad su oba poteza gotova.</li>
-   <li>U prvom koraku svaku figuru stavljaš na bilo koje polje, ali nikoje dvije na isto.</li>
-   <li>Poslije toga svaka figura smije ostati na mjestu ili prijeći jedno polje u bilo kojem smjeru, uključujući dijagonale. Dvije tvoje figure nikad ne dijele polje.</li>
+   <li>Igra teče u koracima. U svakom koraku oba igrača tajno odaberu potez, a promjene na ploči vide se tek kad su oba poteza poslana.</li>
+   <li><b>Prvi korak je postavljanje.</b> Svaku figuru stavljaš na drugo polje. Svjetliji blok 3 × 3 na lijevoj strani smiju zauzeti samo bijeli, tamniji blok na desnoj samo crni, a prvi i zadnji red te srednji stupac otvoreni su za obje strane. Nakon prvog koraka ta razlika nestaje.</li>
+   <li>Poslije toga svaka figura smije ostati gdje jest ili prijeći na susjedno polje, ravno ili dijagonalno. Dvije tvoje figure nikad ne stoje na istom polju.</li>
   </ul>
-  <h3>Sudar i bodovi</h3>
+  <h3>Sudar i osvajanje polja</h3>
   <p>Kad se bijela i crna figura nađu na istom polju, dogodio se sudar:</p>
   <div class="ex">
-   <div><svg viewBox="0 0 64 30"><circle cx="15" cy="15" r="11" fill="#f7f5ef" stroke="#111" stroke-width="2.5"/><circle cx="47" cy="15" r="11" fill="#141414" stroke="#ddd" stroke-width="2.5"/></svg><span>Isti oblik: bod dobiva <b>bijeli</b>.</span></div>
-   <div><svg viewBox="0 0 64 30"><circle cx="15" cy="15" r="11" fill="#f7f5ef" stroke="#111" stroke-width="2.5"/><polygon points="47,4 59,26 35,26" fill="#141414" stroke="#ddd" stroke-width="2.5"/></svg><span>Različit oblik: bod dobiva <b>crni</b>.</span></div>
+   <div><svg viewBox="0 0 64 30"><circle cx="15" cy="15" r="11" fill="#f7f5ef" stroke="#111" stroke-width="2.5"/><circle cx="47" cy="15" r="11" fill="#141414" stroke="#ddd" stroke-width="2.5"/></svg><span>Isti oblik: polje osvaja <b>bijeli</b>.</span></div>
+   <div><svg viewBox="0 0 64 30"><circle cx="15" cy="15" r="11" fill="#f7f5ef" stroke="#111" stroke-width="2.5"/><polygon points="47,4 59,26 35,26" fill="#141414" stroke="#ddd" stroke-width="2.5"/></svg><span>Različit oblik: polje osvaja <b>crni</b>.</span></div>
   </div>
-  <p>Polje sudara se odmah poništava: postaje bijelo ako je bod dobio bijeli, a crno ako ga je dobio crni. Figure ga u sljedećem koraku moraju napustiti i nitko više ne smije stati na njega.</p>
+  <p>Osvojeno polje dobiva boju osvajača i na njega se više ne smije stati. Obje figure moraju ga napustiti u sljedećem koraku. Figura koja ne može izaći (sva susjedna polja su osvojena ili zauzeta tvojim figurama) ostaje na njemu i uklanja se iz igre. Kad izlaziš s osvojenih polja, moraš ih rasporediti tako da se ukloni što manje figura; igra ne prihvaća potez koji bez potrebe žrtvuje figuru.</p>
+  <p>Figura koja stoji u dijelu ploče gdje se više ne može sudariti ni s jednom protivničkom figurom ostaje na svom mjestu do kraja.</p>
+  <h3>Izvanredni korak</h3>
+  <p>Osvojena polja dijele ploču na odvojena područja. Ako u nekom području prođe onoliko koraka bez sudara koliko u njemu ima slobodnih polja, ili se raspored figura u njemu ponovi, slijedi izvanredni korak:</p>
+  <ul>
+   <li>Svaki igrač tajno odabere jednu svoju figuru u tom području (ako ima samo jednu, ona ide sama). Izbori se zatim otkriju.</li>
+   <li>Svaka od te dvije figure ili ostaje na mjestu ili skače na polje odabrane protivničke figure, bez obzira na udaljenost.</li>
+   <li>Ako se nađu na istom polju, polje se osvaja po pravilu sudara. Ako ne, polje na kojem stoji figura koja je izbjegla nepovoljan sudar osvaja njezin vlasnik. Primjer: bijeli krug i crni trokut. Sudar bi išao crnom, pa bez sudara polje osvaja bijeli.</li>
+   <li>Ostale figure se u tom koraku miču normalno, ali ne smiju na dva polja izvanrednog koraka.</li>
+  </ul>
   <h3>Kraj</h3>
   <ul>
-   <li>Svaki bod poništava jedno sivo polje, pa protivnik može dobiti najviše onoliko bodova koliko je još sivih polja. Igra završava čim vodeći ima više bodova nego što protivnik može skupiti: kad su tvoji bodovi veći od protivnikovih bodova plus broja preostalih sivih polja, pobijedio si.</li>
-   <li>Igrač se može predati u bilo kojem trenutku: pobjeda ide protivniku uz trenutni rezultat.</li>
-   <li>Ako figura nema slobodnog susjednog polja, smije preskočiti na bilo koje slobodno polje. Ako igrač uopće ne može smjestiti sve svoje figure, igra završava i pobjeđuje onaj s više bodova (jednako je neriješeno).</li>
+   <li>Pobjeđuje igrač koji prvi osvoji <b>18 polja</b>.</li>
+   <li>Kad sudar više nigdje nije moguć, pobjeđuje igrač s više osvojenih polja.</li>
+   <li>Ako su tada izjednačeni, igra se <b>završni dvoboj</b> na dva polja. Svatko tajno izabere krug ili trokut; bijela figura staje lijevo, crna desno. Nakon otkrivanja oba igrača tajno odluče ostati ili prijeći na drugo polje. Sudar dobiva onaj kome sudar ide u korist, a mimoilaženje drugi. Pobjednik dvoboja dobiva +1.</li>
+   <li>Igrač se može predati u bilo kojem trenutku.</li>
   </ul>
   <p class="note">Projekt je rekreacija društvene igre Kontranto koju je osmislio Siniša Matić.</p>
   </div>
   <div class="L-en" lang="en">
-  <p>You play against the computer or online against a friend, on a board of 35 gray squares (7 columns, 5 rows). Each player has two circles and two triangles: one plays the white pieces, the other the black ones. You can pick your colour or get one at random.</p>
-  <h3>Moves</h3>
+  <p>You play against the computer or online against a friend, on a board of 35 squares (7 columns, 5 rows). Each player has two circles and two triangles: one plays white, the other black. The aim is to win more squares than your opponent.</p>
+  <h3>Steps</h3>
   <ul>
-   <li>The game is played in steps. On each step both players secretly choose their move, and the pieces are revealed only once both moves are in.</li>
-   <li>On the first step you put each piece on any square, but no two on the same one.</li>
-   <li>After that each piece may stay where it is or move one square in any direction, diagonals included. Two of your own pieces never share a square.</li>
+   <li>The game is played in steps. On each step both players choose their move in secret, and the board changes only once both moves are in.</li>
+   <li><b>The first step is placement.</b> Each piece goes on a different square. The lighter 3 × 3 block on the left is for white only, the darker block on the right for black only, and the first and last rows plus the middle column are open to both. After the first step this difference disappears.</li>
+   <li>After that each piece may stay where it is or move to a neighbouring square, straight or diagonally. Two of your own pieces never share a square.</li>
   </ul>
-  <h3>Collisions and points</h3>
+  <h3>Collisions and winning squares</h3>
   <p>When a white and a black piece end up on the same square, there is a collision:</p>
   <div class="ex">
-   <div><svg viewBox="0 0 64 30"><circle cx="15" cy="15" r="11" fill="#f7f5ef" stroke="#111" stroke-width="2.5"/><circle cx="47" cy="15" r="11" fill="#141414" stroke="#ddd" stroke-width="2.5"/></svg><span>Same shape: <b>white</b> scores.</span></div>
-   <div><svg viewBox="0 0 64 30"><circle cx="15" cy="15" r="11" fill="#f7f5ef" stroke="#111" stroke-width="2.5"/><polygon points="47,4 59,26 35,26" fill="#141414" stroke="#ddd" stroke-width="2.5"/></svg><span>Different shapes: <b>black</b> scores.</span></div>
+   <div><svg viewBox="0 0 64 30"><circle cx="15" cy="15" r="11" fill="#f7f5ef" stroke="#111" stroke-width="2.5"/><circle cx="47" cy="15" r="11" fill="#141414" stroke="#ddd" stroke-width="2.5"/></svg><span>Same shape: <b>white</b> wins the square.</span></div>
+   <div><svg viewBox="0 0 64 30"><circle cx="15" cy="15" r="11" fill="#f7f5ef" stroke="#111" stroke-width="2.5"/><polygon points="47,4 59,26 35,26" fill="#141414" stroke="#ddd" stroke-width="2.5"/></svg><span>Different shapes: <b>black</b> wins the square.</span></div>
   </div>
-  <p>The collision square is cancelled at once: it turns white if white scored and black if black scored. The pieces must leave it on the next step and nobody may step on it again.</p>
+  <p>A won square takes the winner's colour and nobody may step on it again. Both pieces must leave it on the next step. A piece that cannot get out (every neighbour is won or taken by your own pieces) stays there and is removed from the game. When leaving won squares you must arrange your pieces so that as few as possible are removed; the game refuses a move that sacrifices a piece for nothing.</p>
+  <p>A piece standing in a part of the board where it can no longer meet any enemy piece stays put for the rest of the game.</p>
+  <h3>Showdown step</h3>
+  <p>Won squares split the board into separate areas. If an area goes as many steps without a collision as it has free squares, or the arrangement of pieces in it repeats, a showdown step follows:</p>
+  <ul>
+   <li>Each player secretly picks one of their pieces in that area (if they have only one, it goes automatically). Then the picks are revealed.</li>
+   <li>Each of the two pieces either stays or jumps onto the square of the picked enemy piece, however far away.</li>
+   <li>If they land on the same square, it is won by the usual collision rule. If not, the piece that dodged an unfavourable collision wins the square it stands on. Example: white circle against black triangle. A collision would favour black, so without one white wins the square.</li>
+   <li>The other pieces move normally on that step, but may not enter the two showdown squares.</li>
+  </ul>
   <h3>End of the game</h3>
   <ul>
-   <li>Every point cancels one gray square, so a player can score at most as many points as there are gray squares left. The game ends as soon as the leader has more points than the opponent can still reach: when your points exceed your opponent's points plus the number of gray squares left, you have won.</li>
-   <li>A player may resign at any time: the win goes to the opponent at the current score.</li>
-   <li>If a piece has no free neighbouring square, it may jump to any free square. If a player cannot place all their pieces at all, the game ends and the player with more points wins (equal points is a draw).</li>
+   <li>The first player to win <b>18 squares</b> wins.</li>
+   <li>When no collision is possible anywhere, the player with more squares wins.</li>
+   <li>If the squares are level at that point, a <b>final duel</b> on two squares decides. Each player secretly picks a circle or a triangle; white's piece stands on the left, black's on the right. After the reveal both secretly decide to stay or switch squares. A collision goes to whoever it favours, a miss to the other player. The duel winner gets +1.</li>
+   <li>A player may resign at any time.</li>
   </ul>
   <p class="note">This project is a recreation of the board game Kontranto, designed by Siniša Matić.</p>
   </div>
@@ -240,7 +270,7 @@ body.tut .boardbox{width:min(100%,max(240px,calc((100dvh - var(--ch,200px) - 210
  <div class="tw">
   <svg class="tb" viewBox="-3 -3 156 112" role="img" aria-label="Ploča s figurama"><rect x="-3" y="-3" width="156" height="112" rx="3" fill="#3b3b3b"/><rect x="0" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="22" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="44" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="66" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="88" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="110" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="132" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="0" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="22" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="44" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="66" y="22" width="20" height="20" fill="#000"/><rect x="88" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="110" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="132" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="0" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="22" y="44" width="20" height="20" fill="#f8f6ee"/><rect x="44" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="66" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="88" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="110" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="132" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="0" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="22" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="44" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="66" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="88" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="110" y="66" width="20" height="20" fill="#f8f6ee"/><rect x="132" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="0" y="88" width="20" height="20" fill="#000"/><rect x="22" y="88" width="20" height="20" fill="#a8a8a8"/><rect x="44" y="88" width="20" height="20" fill="#a8a8a8"/><rect x="66" y="88" width="20" height="20" fill="#a8a8a8"/><rect x="88" y="88" width="20" height="20" fill="#a8a8a8"/><rect x="110" y="88" width="20" height="20" fill="#a8a8a8"/><rect x="132" y="88" width="20" height="20" fill="#a8a8a8"/><circle cx="54" cy="32" r="7" fill="#f7f5ef" stroke="#111" stroke-width="1.6"/><polygon points="98,3 106,17 90,17" fill="#141414" stroke="#e8e8e8" stroke-width="1.4"/><circle cx="120" cy="76" r="7" fill="#141414" stroke="#e8e8e8" stroke-width="1.6"/><polygon points="32,47 40,61 24,61" fill="#f7f5ef" stroke="#111" stroke-width="1.4"/><circle cx="76" cy="54" r="7" fill="#f7f5ef" stroke="#111" stroke-width="1.6"/><polygon points="142,25 150,39 134,39" fill="#141414" stroke="#e8e8e8" stroke-width="1.4"/></svg>
   <h1 class="tn">Naslijepo</h1>
-  <p class="tt"><span class="L-hr">Tajni potezi, istovremeno otkrivanje. Pobjeđuješ kad te protivnik više ne može stići.</span><span class="L-en" lang="en">Secret moves, simultaneous reveal. You win when your opponent can no longer catch you.</span></p>
+  <p class="tt"><span class="L-hr">Tajni potezi, istovremeno otkrivanje. Osvoji 18 polja prije protivnika.</span><span class="L-en" lang="en">Secret moves, simultaneous reveal. Win 18 squares before your opponent does.</span></p>
   <div class="tbtn"><button class="btn big" id="play"><span class="L-hr">Igraj</span><span class="L-en" lang="en">Play</span></button><button class="btn gh" id="titletut"><span class="L-hr">Kako se igra</span><span class="L-en" lang="en">How to play</span></button><button class="btn gh" id="titlerules"><span class="L-hr">Pravila igre</span><span class="L-en" lang="en">Rules</span></button></div>
  </div>
 </div>
@@ -270,19 +300,32 @@ const TX={
  hr:{
   W:'Bijeli',B:'Crni',w:'bijeli',b:'crni',wGen:'bijelog',bGen:'crnog',c:'krug',t:'trokut',
   place:'Postavi:',allPlaced:'Sve figure su na ploči. Klikni figuru da je premjestiš.',
-  you:'Ti',opp:'Protivnik',cpu:'Računalo',toWin:n=>`do sigurne pobjede: još ${n}`,grayLeft:'Preostalo sivih polja:',
+  you:'Ti',opp:'Protivnik',cpu:'Računalo',toWin:n=>`do pobjede: još ${n} ${n===1?'polje':'polja'}`,grayLeft:'Preostalo sivih polja:',
   offConn:' Veza sa serverom je prekinuta, spajam se ponovno…',offOpp:' Protivnik trenutno nije spojen.',
   lobbySt:c=>`Čekam protivnika. Kod partije: ${c}`,lobbySm:'Pošalji kod (ili poveznicu) prijatelju. Igra počinje čim se pridruži.',
   waitSt:n=>`Korak ${n}. Potez je poslan.`,waitSm:'Čekam protivnikov potez. Oba poteza otkrit će se istovremeno.',
   endYou:'Kraj: pobijedio si.',endOpp:'Kraj: pobijedio je protivnik.',endCpu:'Kraj: pobijedilo je računalo.',endDraw:'Kraj: neriješeno.',
-  stepYou:n=>`Korak ${n}. Tvoj potez.`,smFirst:'Postavi dva kruga i dva trokuta na četiri različita polja.',
-  mustOne:'Označena figura mora napustiti osvojeno polje. ',mustMany:'Označene figure moraju napustiti osvojeno polje. ',
+  stepYou:n=>`Korak ${n}. Tvoj potez.`,smFirst:'Postavi dva kruga i dva trokuta na četiri različita polja. Svjetlija polja lijevo smiju zauzeti samo bijeli, tamnija desno samo crni, a rubne redove i srednji stupac svi.',
+  mustOne:'Označena figura mora napustiti osvojeno polje (ili ostati i biti uklonjena, ako baš nema kamo). ',mustMany:'Označene figure moraju napustiti osvojena polja; uklanja se što manje figura. ',
   smMove:'Klikni figuru pa jedno od označenih polja. Figure koje ne pomakneš ostaju.',oppSent:'Protivnik je već odigrao. ',
-  revealed:'Otkriveno.',logEmpty:'Dnevnik koraka pojavit će se ovdje.',
+  revealed:'Otkriveno.',
+  tooMany:'Na osvojenim poljima ostaje previše figura. Rasporedi ih tako da izađe što više njih, pa potvrdi ponovno.',
+  rmWarn:n=>n===1?'Jedna figura nema kamo izaći s osvojenog polja i bit će uklonjena.':`Figure koje nemaju kamo izaći s osvojenih polja (${n}) bit će uklonjene.`,
+  exIn:n=>`Izvanredni korak najkasnije za ${n} ${n===1?'korak':'koraka'} bez sudara.`,
+  pickSt:n=>`Korak ${n}. Izvanredni korak.`,
+  pickSm:'Predugo nije bilo sudara ili se raspored ponovio. Klikni jednu svoju figuru na zeleno označenom polju: s njom igraš izvanredni korak. Protivnik bira svoju u isto vrijeme.',
+  pickWait:'Protivnik bira figuru za izvanredni korak.',
+  exSm:'Izvanredni korak: tvoja figura na crveno uokvirenom polju ostaje ili skače na protivničku figuru na drugom crvenom polju. Ako se sudare, vrijedi pravilo sudara; ako ne, polje osvaja onaj kome sudar ne bi išao u korist. Ostale figure igraju normalno, ali ne na crvena polja.',
+  logExS:'<b>izvanredni korak</b>',logEx:(sq,win)=>`polje ${sq} bez sudara: <span class="p">+1 ${win}</span>`,logRm:(c,s,sq)=>`uklonjen ${c} ${s} (${sq})`,
+  lastEx:(sq,who)=>`Izvanredni korak: polje ${sq} osvaja ${who}.`,lastRm:n=>n===1?'Jedna figura uklonjena je s osvojenog polja.':`S osvojenih polja uklonjeno je figura: ${n}.`,
+  whyNoCol:'sudari više nisu mogući, a pobjednik ima više osvojenih polja',whyDuel:h=>`na ploči je bilo neriješeno, a završni dvoboj ${h?'odlučio je sudar':'odlučilo je mimoilaženje'}`,
+  duelT:'Završni dvoboj',duel1:'Rezultat je izjednačen, a sudar na ploči više nije moguć. Odlučuje dvoboj na dva polja. Tajno izaberi krug ili trokut: bijela figura staje na lijevo polje, crna na desno.',
+  duel2:'Obje figure su otkrivene. Sad tajno odluči hoćeš li ostati ili prijeći na drugo polje. Ako se figure nađu na istom polju, pobjeđuje onaj kome sudar ide u korist; ako se mimoiđu, pobjeđuje drugi.',
+  duelFav:w=>`Ovdje sudar ide u korist: ${w}.`,duelSm:'Odluči u prozoru završnog dvoboja.',stay:'Ostani',go:'Prijeđi',duelWait:'Čekam protivnikov izbor…',duelPick:'Potvrdi',logEmpty:'Dnevnik koraka pojavit će se ovdje.',
   logLine:(s,w,b,hs)=>`Korak ${s}. Bijeli ${w}, crni ${b}${hs.length?'; '+hs.join('; '):''}`,
   logHit:(sq,a,b,win)=>`sudar na ${sq} (${a} i ${b}): <span class="p">+1 ${win}</span>`,
-  lastHit:(sq,who)=>`Sudar na ${sq}: bod za ${who}.`,noHit:'Nema sudara.',
-  whyReach:f=>`protivnik ga više ne može stići (preostalo sivih polja: ${f})`,whyNoMove:'nema više mjesta za figure',whyResign:c=>`${c} je predao`,
+  lastHit:(sq,who)=>`Sudar na ${sq}: polje osvaja ${who==='bijelog'?'bijeli':'crni'}.`,noHit:'Nema sudara.',
+  whyReach:()=>`osvojeno je ${GOAL} polja`,whyNoMove:'nema više mjesta za figure',whyResign:c=>`${c} je predao`,
   tDraw:'Neriješeno',tYou:'Pobijedio si!',tOpp:'Protivnik je pobijedio',tCpu:'Računalo je pobijedilo',
   endBody:(sc,why,last)=>`Rezultat ${sc} (bijeli : crni), ${why}. ${last}`,
   newGame:'Nova igra',menu:'Glavni izbornik',rematch:'Revanš',
@@ -302,19 +345,32 @@ const TX={
  en:{
   W:'White',B:'Black',w:'white',b:'black',wGen:'white',bGen:'black',c:'circle',t:'triangle',
   place:'Place:',allPlaced:'All pieces are on the board. Click a piece to move it.',
-  you:'You',opp:'Opponent',cpu:'Computer',toWin:n=>`to secure the win: ${n} more`,grayLeft:'Gray squares left:',
+  you:'You',opp:'Opponent',cpu:'Computer',toWin:n=>`to win: ${n} more ${n===1?'square':'squares'}`,grayLeft:'Gray squares left:',
   offConn:' Lost connection to the server, reconnecting…',offOpp:' Your opponent is not connected right now.',
   lobbySt:c=>`Waiting for an opponent. Game code: ${c}`,lobbySm:'Send the code (or the link) to a friend. The game starts as soon as they join.',
   waitSt:n=>`Step ${n}. Move sent.`,waitSm:"Waiting for your opponent's move. Both moves will be revealed at the same time.",
   endYou:'Game over: you won.',endOpp:'Game over: your opponent won.',endCpu:'Game over: the computer won.',endDraw:'Game over: draw.',
-  stepYou:n=>`Step ${n}. Your move.`,smFirst:'Place two circles and two triangles on four different squares.',
-  mustOne:'The highlighted piece must leave the won square. ',mustMany:'The highlighted pieces must leave the won squares. ',
+  stepYou:n=>`Step ${n}. Your move.`,smFirst:'Place two circles and two triangles on four different squares. The lighter squares on the left are for white only, the darker ones on the right for black only, and the edge rows and middle column are open to both.',
+  mustOne:'The highlighted piece must leave the won square. ',mustMany:'The highlighted pieces must leave the won squares; as few as possible may be removed. ',
   smMove:"Click a piece, then one of the marked squares. Pieces you don't move stay where they are.",oppSent:'Your opponent has already moved. ',
-  revealed:'Revealed.',logEmpty:'The move log will appear here.',
+  revealed:'Revealed.',
+  tooMany:'Too many pieces stay on won squares. Arrange them so that as many as possible get out, then confirm again.',
+  rmWarn:n=>n===1?'One piece has no way off its won square and will be removed.':`Pieces with no way off their won squares (${n}) will be removed.`,
+  exIn:n=>`Showdown step after at most ${n} ${n===1?'step':'steps'} without a collision.`,
+  pickSt:n=>`Step ${n}. Showdown step.`,
+  pickSm:'There has been no collision for too long, or the position repeated. Click one of your pieces on a green-marked square: it plays the showdown step. Your opponent picks theirs at the same time.',
+  pickWait:'Your opponent is picking a piece for the showdown step.',
+  exSm:"Showdown step: your piece on the red-framed square stays or jumps onto the enemy piece on the other red square. If they collide, the collision rule applies; if not, the square goes to the player the collision would not have favoured. Other pieces move normally, but not onto the red squares.",
+  logExS:'<b>showdown step</b>',logEx:(sq,win)=>`square ${sq} without collision: <span class="p">+1 ${win}</span>`,logRm:(c,s,sq)=>`${c} ${s} removed (${sq})`,
+  lastEx:(sq,who)=>`Showdown step: ${who} wins square ${sq}.`,lastRm:n=>n===1?'One piece was removed from a won square.':`Pieces removed from won squares: ${n}.`,
+  whyNoCol:'no more collisions are possible and the winner has more squares',whyDuel:h=>`the board ended level and the final duel was decided by ${h?'a collision':'a miss'}`,
+  duelT:'Final duel',duel1:'The score is level and no more collisions are possible on the board. A duel on two squares decides. Secretly pick a circle or a triangle: the white piece stands on the left square, the black one on the right.',
+  duel2:'Both pieces are revealed. Now secretly decide whether to stay or switch to the other square. If the pieces end up on the same square, whoever the collision favours wins; if they miss each other, the other player wins.',
+  duelFav:w=>`Here a collision favours: ${w}.`,duelSm:'Decide in the final duel window.',stay:'Stay',go:'Switch',duelWait:"Waiting for your opponent's choice…",duelPick:'Confirm',logEmpty:'The move log will appear here.',
   logLine:(s,w,b,hs)=>`Step ${s}. White ${w}, black ${b}${hs.length?'; '+hs.join('; '):''}`,
   logHit:(sq,a,b,win)=>`collision on ${sq} (${a} and ${b}): <span class="p">+1 ${win}</span>`,
-  lastHit:(sq,who)=>`Collision on ${sq}: point for ${who}.`,noHit:'No collision.',
-  whyReach:f=>`the opponent can no longer catch up (gray squares left: ${f})`,whyNoMove:'there is no room left for the pieces',whyResign:c=>`${c} resigned`,
+  lastHit:(sq,who)=>`Collision on ${sq}: ${who} wins the square.`,noHit:'No collision.',
+  whyReach:()=>`${GOAL} squares were won`,whyNoMove:'there is no room left for the pieces',whyResign:c=>`${c} resigned`,
   tDraw:'Draw',tYou:'You won!',tOpp:'Your opponent won',tCpu:'The computer won',
   endBody:(sc,why,last)=>`Score ${sc} (white : black), ${why}. ${last}`,
   newGame:'New game',menu:'Main menu',rematch:'Rematch',
@@ -336,10 +392,10 @@ const T=(k,...a)=>{const v=TX[lang][k]??TX.hr[k];return typeof v==='function'?v(
 const nameL=c=>T(c==='W'?'w':'b');
 const errText=m=>m.code?T('e_'+m.code,m.arg):m.msg;
 // tekstovi koraka (iz podataka, pa rade na oba jezika)
-const fmt=p=>K.map(k=>SYM[sh(k)]+lab(p[k])).join(' ');
-const logText=e=>T('logLine',e.s,fmt(e.W),fmt(e.B),e.h.map(x=>T('logHit',lab(x.i),T(sh(x.kw)),T(sh(x.kb)),nameL(x.win))));
-const lastText=()=>!S.lastH?'':S.lastH.length?S.lastH.map(x=>T('lastHit',lab(x.i),T(x.win==='W'?'wGen':'bGen'))).join(' '):T('noHit');
-const whyText=w=>w.k==='reach'?T('whyReach',w.f):w.k==='resign'?T('whyResign',nameL(w.c)):T('whyNoMove');
+const fmt=p=>K.filter(k=>p[k]!=null).map(k=>SYM[sh(k)]+lab(p[k])).join(' ');
+const logText=e=>T('logLine',e.s,fmt(e.W),fmt(e.B),[...(e.x?[T('logExS')]:[]),...e.h.map(x=>x.x?T('logEx',lab(x.i),nameL(x.win)):T('logHit',lab(x.i),T(sh(x.kw)),T(sh(x.kb)),nameL(x.win))),...(e.rm||[]).map(r=>T('logRm',nameL(r.c),T(sh(r.k)),lab(r.i)))]);
+const lastText=()=>{if(!S.lastH)return '';const a=S.lastH.map(x=>x.x?T('lastEx',lab(x.i),nameL(x.win)):T('lastHit',lab(x.i),T(x.win==='W'?'wGen':'bGen')));if(!a.length)a.push(T('noHit'));if(S.lastRm&&S.lastRm.length)a.push(T('lastRm',S.lastRm.length));return a.join(' ')};
+const whyText=w=>w.k==='reach'?T('whyReach'):w.k==='resign'?T('whyResign',nameL(w.c)):w.k==='nocol'?T('whyNoCol'):w.k==='duel'?T('whyDuel',w.hit):T('whyNoMove');
 const GH='<button class="btn gh" style="color:#14201e;border-color:#ccd"';
 
 let S=null, cfg={mode:'ai',color:'R',lvl:'hard'};
@@ -374,60 +430,124 @@ function muteLabel(){const b=$('mute'),t=muted?T('soundOn'):T('soundOff');
  b.setAttribute('aria-pressed',String(muted));b.setAttribute('aria-label',t);b.title=t}
 
 // ---- pravila ----
+const GOAL=18;
+// početne zone: lijevi blok 3×3 samo za bijele, desni samo za crne, ostalo za sve
+const zone=i=>{const r=Math.floor(i/NC),c=i%NC;return r>=1&&r<=3?(c<=2?'W':c>=4?'B':null):null};
+const fav=(kw,kb)=>sh(kw)===sh(kb)?'W':'B';
+function regions(st){const seen=new Set(),out=[];
+ for(let s=0;s<NC*NR;s++){if(st.can[s]||seen.has(s))continue;const comp=[],stack=[s];seen.add(s);
+  while(stack.length){const x=stack.pop();comp.push(x);for(const y of nb(x))if(!st.can[y]&&!seen.has(y)){seen.add(y);stack.push(y)}}
+  out.push(comp.sort((a,b)=>a-b))}
+ return out}
+// figure koje mogu doći u područje: stoje u njemu ili izlaze iz osvojenog polja uz njega
+function reach(st,reg){const rs=new Set(reg),o={W:[],B:[]};
+ for(const col of ['W','B'])for(const k of K){const p=st.pos[col][k];if(p==null)continue;
+  if(rs.has(p)||(st.can[p]&&nb(p).some(y=>rs.has(y))))o[col].push(k)}
+ return o}
+const live=(st,reg)=>{const r=reach(st,reg);return r.W.length>0&&r.B.length>0};
+const exList=st=>st.ex||[];
+function exSquares(st){const o=new Set();for(const e of exList(st))for(const col of ['W','B'])if(e[col]!=null)o.add(st.pos[col][e[col]]);return o}
+const exOf=(st,col,k)=>exList(st).find(e=>e[col]===k&&e[opp(col)]!=null);
 function allowed(st,col,k){
- if(st.step===0)return all().filter(i=>!st.can[i]);
- let a=nb(st.pos[col][k]).filter(i=>!st.can[i]);
- if(!a.length)a=all().filter(i=>!st.can[i]);
- return a;
+ if(st.step===0)return all().filter(i=>zone(i)!==opp(col));
+ const p=st.pos[col][k];if(p==null)return [];
+ const e=exOf(st,col,k);if(e)return [p,st.pos[opp(col)][e[opp(col)]]];
+ const bad=exSquares(st);
+ if(st.can[p])return [...nb(p).filter(i=>i!==p&&!st.can[i]&&!bad.has(i)),p];
+ const reg=regions(st).find(r=>r.includes(p));
+ if(!live(st,reg))return [p];
+ return nb(p).filter(i=>!st.can[i]&&!bad.has(i));
 }
-// sve dopuštene kombinacije (4 različita polja); limit prekida nabrajanje
-function combos(st,col,limit=1e9){
- const A=K.map(k=>allowed(st,col,k)),out=[],cur=[];
- (function go(d){if(out.length>=limit)return;if(d===4){out.push({c1:cur[0],c2:cur[1],t1:cur[2],t2:cur[3]});return}
-  for(const i of A[d]){if(cur.includes(i))continue;cur[d]=i;go(d+1);cur.length=d}})(0);
- return out;
+const active=(st,col)=>st.step===0?K:K.filter(k=>st.pos[col][k]!=null);
+const removedN=(st,col,plan)=>st.step===0?0:active(st,col).filter(k=>plan[k]===st.pos[col][k]&&st.can[plan[k]]).length;
+// sve dopuštene kombinacije: različita polja i najmanji mogući broj uklonjenih figura
+function combos(st,col){
+ if(st.step===0)return Array.from({length:200},()=>{const f=shuf(allowed(st,col,'c1'));return {c1:f[0],c2:f[1],t1:f[2],t2:f[3]}});
+ const ks=active(st,col),A=ks.map(k=>allowed(st,col,k)),out=[],cur=[];
+ (function go(d){if(d===ks.length){const o=empty();ks.forEach((k,j)=>o[k]=cur[j]);out.push(o);return}
+  for(const i of A[d]){if(cur.slice(0,d).includes(i))continue;cur[d]=i;go(d+1)}cur.length=d})(0);
+ if(!out.length)return out;
+ const r=out.map(o=>removedN(st,col,o)),m=r.reduce((x,y)=>Math.min(x,y),9);
+ return out.filter((o,j)=>r[j]===m);
 }
+const minRemoved=(st,col)=>{const c=combos(st,col);return c.length?removedN(st,col,c[0]):0};
 const free=()=>NC*NR-Object.keys(S.can).length;
-const need=c=>{const me=S.score[c],o=S.score[opp(c)];return Math.max(0,Math.floor((o+free()-me)/2)+1)};
-const hasMove=(st,col)=>combos(st,col,1).length>0;
-function randCombo(st,col){
- for(let n=0;n<40;n++){const o={},used=new Set();let ok=true;
-  for(const k of shuf(K)){const a=allowed(st,col,k).filter(i=>!used.has(i));if(!a.length){ok=false;break}const i=rnd(a);o[k]=i;used.add(i)}
-  if(ok)return o}
- return combos(st,col,1)[0];
+function randCombo(st,col){return rnd(combos(st,col))}
+// ishod koraka: sudari i polja osvojena izvanrednim korakom
+function outcome(st,w,b){const r=[];
+ for(const kw of K)for(const kb of K){const i=w[kw];if(i!=null&&i===b[kb]&&!st.can[i])r.push({i,kw,kb,win:fav(kw,kb)})}
+ for(const e of exList(st)){const kw=e.W,kb=e.B;if(w[kw]===b[kb])continue;
+  const win=opp(fav(kw,kb));r.push({i:win==='W'?w[kw]:b[kb],kw,kb,win,x:1})}
+ return r}
+// nakon koraka: kraj igre, praćenje područja i pokretanje izvanrednog koraka
+function afterStep(st){
+ const w=st.score.W,b=st.score.B;
+ if(w>=GOAL||b>=GOAL)return {win:w>b?'W':'B',why:{k:'reach'}};
+ const regs=regions(st).filter(r=>live(st,r));
+ if(!regs.length){if(w!==b)return {win:w>b?'W':'B',why:{k:'nocol'}};st.gph='duel1';st.duel={};st.reg={};st.exin=null;return null}
+ const nr={},trig=[];
+ for(const r of regs){const key=r.join(','),rs=new Set(r);
+  const sig=['W','B'].flatMap(col=>K.filter(k=>rs.has(st.pos[col][k])).map(k=>col+sh(k)+st.pos[col][k])).sort().join('|');
+  const old=(st.reg||{})[key];let rec;
+  if(!old)rec={n:0,seen:[sig]};else{rec={n:old.n+1,seen:[...old.seen,sig]};if(old.seen.includes(sig)||rec.n>=r.length)trig.push(r)}
+  nr[key]=rec}
+ st.reg=nr;st.ex=[];
+ for(const r of trig){const rs=new Set(r),e={sq:r};let ok=true;
+  for(const col of ['W','B']){const ks=K.filter(k=>rs.has(st.pos[col][k]));if(!ks.length)ok=false;e[col]=ks.length===1?ks[0]:null}
+  if(ok)st.ex.push(e)}
+ st.exin=Object.entries(st.reg).reduce((m,[key,rec])=>Math.min(m,key.split(',').length-rec.n),99);
+ st.gph=st.ex.some(e=>e.W==null||e.B==null)?'pick':'move';
+ return null;
 }
-function clash(w,b){const r=[];for(const kw of K)for(const kb of K)if(w[kw]===b[kb])r.push({i:w[kw],kw,kb,win:sh(kw)===sh(kb)?'W':'B'});return r}
 
 // ---- računalo ----
 function aiMove(col){
- if(S.step===0){const f=shuf(all());return {c1:f[0],c2:f[1],t1:f[2],t2:f[3]}}
+ if(S.step===0){const f=shuf(all().filter(i=>zone(i)!==opp(col)));return {c1:f[0],c2:f[1],t1:f[2],t2:f[3]}}
  const oc=opp(col),O=S.pos[oc],hard=cfg.lvl==='hard',Tm=hard?.12:.9;
  let my=combos(S,col);if(my.length>3000)my=shuf(my).slice(0,3000);
- const op=Array.from({length:hard?120:40},()=>randCombo(S,oc));
+ const oall=combos(S,oc),op=Array.from({length:hard?120:40},()=>rnd(oall));
  const vals=my.map(me=>{let v=0;
-  for(const o of op)for(const x of (col==='W'?clash(me,o):clash(o,me)))v+=x.win===col?1:-1;
-  let h=0;for(const k of K){let g=9,b=9;for(const ok of K){const d=dist(me[k],O[ok]);if((col==='W')===(sh(k)===sh(ok)))g=Math.min(g,d);else b=Math.min(b,d)}h+=-g*.02+Math.min(b,2)*.02}
+  for(const o of op)for(const x of (col==='W'?outcome(S,me,o):outcome(S,o,me)))v+=x.win===col?1:-1;
+  let h=0;for(const k of K){if(me[k]==null)continue;let g=9,b=9;for(const ok of K){if(O[ok]==null)continue;const d=dist(me[k],O[ok]);if((col==='W')===(sh(k)===sh(ok)))g=Math.min(g,d);else b=Math.min(b,d)}h+=-g*.02+Math.min(b,2)*.02}
   return v/op.length+(hard?h:h*.3)});
  const mx=Math.max(...vals),w=vals.map(v=>Math.exp((v-mx)/Tm)),sum=w.reduce((a,b)=>a+b,0);
  let r=Math.random()*sum;for(let i=0;i<w.length;i++){r-=w[i];if(r<=0)return my[i]}
  return my[0];
 }
+const aiPick=col=>exList(S).map(e=>e[col]!=null?null:rnd(K.filter(k=>e.sq.includes(S.pos[col][k]))));
 
 // ---- tijek ----
+function fresh(mode,human){return {mode,human,mover:human,step:0,gph:'move',pos:{W:empty(),B:empty()},can:{},score:{W:0,B:0},over:null,log:[],pend:{},hits:[],lastH:null,lastRm:[],note:'',phase:'move',ex:[],reg:{},exin:null,duel:null}}
 function start(){
  document.querySelectorAll('.pc').forEach(e=>e.remove());
  const human=cfg.color==='R'?(Math.random()<.5?'W':'B'):cfg.color;
- S={mode:'ai',human,mover:human,step:0,pos:{W:empty(),B:empty()},can:{},score:{W:0,B:0},over:null,log:[],pend:{},hits:[],lastH:null,note:'',phase:'move'};
+ S=fresh('ai',human);
  beginMove(); closeOv(); render();
 }
-const firstFree=()=>K.find(k=>S.plan[k]===null)||null;
+const firstFree=()=>active(S,S.mover).find(k=>S.plan[k]===null)||null;
 function beginMove(){
- const p=S.pos[S.mover];S.plan=empty();
- if(S.step>0)for(const k of K)S.plan[k]=S.can[p[k]]?null:p[k];
+ const col=S.mover,p=S.pos[col];S.plan=empty();S.note='';
+ if(S.step>0)for(const k of active(S,col)){const a=allowed(S,col,k);
+  // figura na osvojenom polju mora izaći; ako nema kamo, ostaje i bit će uklonjena
+  S.plan[k]=S.can[p[k]]?(a.length===1?p[k]:null):p[k]}
  S.sel=firstFree();
 }
+function nextPhase(){
+ const me=S.human;
+ if(S.gph==='pick'){
+  if(exList(S).some(e=>e[me]==null)){S.phase='pick';S.picks=exList(S).map(e=>e[me]??null);render();return}
+  applyPicks({[opp(me)]:aiPick(opp(me))});
+ }
+ if(S.gph==='duel1'||S.gph==='duel2'){S.phase=S.gph;S.dsel=null;render();duelCard();return}
+ S.phase='move';beginMove();render();
+}
+function applyPicks(P){for(const col in P)P[col].forEach((k,j)=>{if(k&&S.ex[j][col]==null)S.ex[j][col]=k});S.gph='move'}
 function confirm(){
+ if(S.phase==='pick'){if(!pickReady())return;sfx('send');
+  if(S.mode==='net'){S.phase='wait';netSend({t:'move',plan:S.picks});render();return}
+  applyPicks({[S.human]:S.picks,[opp(S.human)]:aiPick(opp(S.human))});S.phase='move';beginMove();render();return}
  if(!valid())return;
+ if(removedN(S,S.mover,S.plan)>minRemoved(S,S.mover)){S.note=T('tooMany');sfx('bad');render();return}
  sfx('send');
  if(S.mode==='tut'){tutConfirm();return}
  if(S.mode==='net'){S.mine={...S.plan};S.sel=null;S.phase='wait';S.note='';netSend({t:'move',plan:S.mine});render();return}
@@ -435,55 +555,96 @@ function confirm(){
  S.pend[opp(S.human)]=aiMove(opp(S.human));resolve();
 }
 function resolve(){
- const W=S.pend.W,B=S.pend.B,h=clash(W,B);
- S.pos={W,B};S.hits=h.map(x=>x.i);
+ const W=S.pend.W,B=S.pend.B,h=outcome(S,W,B),rm=[],np={W:empty(),B:empty()};
+ for(const [col,plan] of [['W',W],['B',B]])for(const k of K){let v=plan[k];
+  if(v!=null&&S.step>0&&S.can[v]){rm.push({c:col,k,i:v});v=null}np[col][k]=v}
+ const wasEx=exList(S).length>0;
+ S.pos=np;S.hits=h.map(x=>x.i);
  for(const x of h){S.score[x.win]++;S.can[x.i]=x.win}
  setTimeout(()=>sfxReveal(h.map(x=>x.win)),120);
- S.step++;S.pend={};
- S.log.unshift({s:S.step,W,B,h});S.lastH=h;
- {const f=free(),w=S.score.W,b=S.score.B;if(w>b+f||b>w+f){end(w>b?'W':'B',{k:'reach',f});return}}
- if(!hasMove(S,'W')||!hasMove(S,'B')){const d=S.score.W-S.score.B;end(d>0?'W':d<0?'B':null,{k:'nomove'});return}
+ S.step++;S.pend={};S.ex=[];
+ S.log.unshift({s:S.step,W,B,h,rm,x:wasEx});S.lastH=h;S.lastRm=rm;
+ const fin=afterStep(S);
+ if(fin){end(fin.win,fin.why);return}
  if(S.mode==='tut'){tutResolved(h);return}
- S.phase='move';beginMove();render();
+ if(S.mode==='test')return;
+ nextPhase();
 }
-function endCard(){const win=S.over.win,sc=`${S.score.W} : ${S.score.B}`;
+// završni dvoboj protiv računala
+function duelConfirm(v){
+ if(S.mode==='net'){S.phase='wait';S.mine=v;netSend({t:'move',plan:v});duelCard();render();return}
+ const me=S.human,ai=opp(me);
+ if(S.gph==='duel1'){S.duel={[me]:v,[ai]:rnd(['c','t'])};S.gph='duel2';S.phase='duel2';S.dsel=null;duelCard();render();return}
+ const g={[me]:v,[ai]:Math.random()<.5};S.duel.gw=g.W;S.duel.gb=g.B;
+ const sw=g.W?1:0,sb=g.B?0:1,f=S.duel.W===S.duel.B?'W':'B';
+ end(sw===sb?f:opp(f),{k:'duel',hit:sw===sb});
+}
+function endCard(){const win=S.over.win,sc=scoreText();
  const t=!win?T('tDraw'):win===S.human?T('tYou'):S.mode==='net'?T('tOpp'):T('tCpu');
- ov(`<h2>${t}</h2><p>${T('endBody',sc,whyText(S.over.why),lastText())}</p>${S.mode==='net'?netEndBtns():`<div class="acts"><button class="btn" data-a="setup">${T('newGame')}</button>${GH} data-a="menu">${T('menu')}</button></div>`}`)}
+ ov(`<h2>${t}</h2>${S.over.why.k==='duel'?duelBoard(true):''}<p>${T('endBody',sc,whyText(S.over.why),S.over.why.k==='duel'?'':lastText())}</p>${S.mode==='net'?netEndBtns():`<div class="acts"><button class="btn" data-a="setup">${T('newGame')}</button>${GH} data-a="menu">${T('menu')}</button></div>`}`)}
+function scoreText(){const o=S.over,d=o&&o.why.k==='duel';const f=c=>S.score[c]+(d&&o.win===c?' (+1)':'');return `${f('W')} : ${f('B')}`}
 function end(win,why){S.over={win,why};S.phase='over';render();sfxEnd(win);
- const g=S;setTimeout(()=>g===S&&endCard(),S.hits.length?900:300);
+ const g=S;setTimeout(()=>g===S&&endCard(),S.hits.length&&why.k!=='duel'?900:300);
 }
-function valid(){if(S.phase!=='move')return false;const v=K.map(k=>S.plan[k]);return v.every(x=>x!==null)&&new Set(v).size===4}
+function valid(){if(S.phase!=='move')return false;const ks=active(S,S.mover),v=ks.map(k=>S.plan[k]);
+ return v.every(x=>x!==null)&&new Set(v).size===v.length&&ks.every(k=>allowed(S,S.mover,k).includes(S.plan[k]))}
+const pickReady=()=>S.phase==='pick'&&S.picks&&S.picks.every((k,j)=>k||exList(S)[j][S.human]!=null);
+
+// ---- dvoboj: prikaz ----
+function duelBoard(reveal){const d=S.duel||{},me=S.human;
+ let w=null,b=null,sw=0,sb=1;
+ if(S.phase==='duel1'||(S.phase==='wait'&&S.gph==='duel1')){if(me==='W')w=S.dsel||S.mine;else b=S.dsel||S.mine}
+ else{w=d.W;b=d.B;if(reveal&&d.gw!=null){sw=d.gw?1:0;sb=d.gb?0:1}}
+ const pc=(col,s)=>s?`<div class="dp">${svg(col,s+'1')}</div>`:'';
+ const cell=i=>`<div class="dq${i?' dk':''}">${sw===i?pc('W',w):''}${sb===i?pc('B',b):''}</div>`;
+ return `<div class="duel">${cell(0)}${cell(1)}</div>`}
+function duelCard(){if(!S||S.phase==='over')return;const me=S.human,mine=S.mode==='net'?S.mine:null;
+ const waiting=S.phase==='wait';let body='',btn='';
+ if(S.gph==='duel1'){body=T('duel1');
+  btn=waiting?`<p><b>${T('duelWait')}</b></p>`:`<div class="seg dsel">${['c','t'].map(s=>`<button data-a="dsel" data-v="${s}" aria-pressed="${S.dsel===s}" aria-label="${T(s)}">${svg(me,s+'1')}</button>`).join('')}</div><div class="acts" style="margin-top:12px"><button class="btn" data-a="dok" ${S.dsel?'':'disabled'}>${T('duelPick')}</button></div>`}
+ else{const f=S.duel.W===S.duel.B?'W':'B';body=T('duel2')+' '+T('duelFav',nameL(f));
+  btn=waiting?`<p><b>${T('duelWait')}</b></p>`:`<div class="acts"><button class="btn" data-a="dgo" data-v="0">${T('stay')}</button><button class="btn" data-a="dgo" data-v="1">${T('go')}</button></div>`}
+ ov(`<h2>${T('duelT')}</h2>${duelBoard(false)}<p>${body}</p>${btn}`)}
 
 // ---- klik ----
 const here=k=>S.plan[k]??S.pos[S.mover][k];
 function clickSq(i){
+ if(S.phase==='pick'){const me=S.human;
+  const k=K.find(x=>S.pos[me][x]===i);if(!k)return;
+  const j=exList(S).findIndex(e=>e[me]==null&&e.sq.includes(i));if(j<0)return;
+  S.picks[j]=k;sfx('pick');render();return}
  if(S.phase!=='move')return;
  if(S.sel&&allowed(S,S.mover,S.sel).includes(i)){place(S.sel,i);return}
- const own=K.find(k=>here(k)===i);
+ const own=active(S,S.mover).find(k=>here(k)===i);
  if(own){S.sel=S.sel===own?null:own;sfx('pick');render();return}
  const un=firstFree();
  if(un&&allowed(S,S.mover,un).includes(i))place(un,i);
 }
 function place(k,i){
- const prev=S.plan[k],o=K.find(x=>x!==k&&S.plan[x]===i);
+ const prev=S.plan[k],o=active(S,S.mover).find(x=>x!==k&&S.plan[x]===i);
  if(o)S.plan[o]=(prev!==null&&allowed(S,S.mover,o).includes(prev))?prev:null;
- S.plan[k]=i;sfx('place');
+ S.plan[k]=i;sfx('place');S.note='';
  S.sel=firstFree();
  render();
 }
 
 // ---- prikaz ----
-function viewPos(col){if(S.phase==='wait'&&col===S.human&&S.mine)return S.mine;if(!(S.phase==='move'&&col===S.mover))return S.pos[col];const o={};for(const k of K)o[k]=here(k);return o}
+function viewPos(col){if(S.phase==='wait'&&col===S.human&&S.mine&&typeof S.mine==='object'&&!Array.isArray(S.mine))return S.mine;if(!(S.phase==='move'&&col===S.mover))return S.pos[col];const o={};for(const k of K)o[k]=here(k);return o}
 function render(){
  if(!S)return;
  const sq=$('sqs'),tg=S.phase==='move'&&S.sel?allowed(S,S.mover,S.sel):[];
- sq.innerHTML=all().map(i=>`<button class="sq${S.can[i]?' c'+S.can[i]:''}${tg.includes(i)?' tg':''}${S.hits.includes(i)?' hit':''}${S.goal&&S.goal.includes(i)?' goal':''}" data-i="${i}" aria-label="${T('square')} ${lab(i)}"><span class="lb">${lab(i)}</span></button>`).join('');
+ const z0=S.step===0&&S.phase!=='over';
+ const xs=S.phase==='move'||(S.phase==='wait'&&S.gph==='move')?exSquares(S):new Set();
+ const pk=new Set();
+ if(S.phase==='pick')for(const e of exList(S))if(e[S.human]==null)for(const k of K){const p=S.pos[S.human][k];if(e.sq.includes(p))pk.add(p)}
+ sq.innerHTML=all().map(i=>`<button class="sq${S.can[i]?' c'+S.can[i]:''}${z0&&zone(i)?' z'+zone(i):''}${tg.includes(i)?' tg':''}${pk.has(i)?' pk':''}${xs.has(i)?' xs':''}${S.hits.includes(i)?' hit':''}${S.goal&&S.goal.includes(i)?' goal':''}" data-i="${i}" aria-label="${T('square')} ${lab(i)}"><span class="lb">${lab(i)}</span></button>`).join('');
  // figure
- const at={};for(const col of ['W','B'])for(const k of K){const p=viewPos(col)[k];if(p!==null)(at[p]=at[p]||[]).push(col+k)}
+ const vp={W:viewPos('W'),B:viewPos('B')};
+ const at={};for(const col of ['W','B'])for(const k of K){const p=vp[col][k];if(p!=null)(at[p]=at[p]||[]).push(col+k)}
  for(const col of ['W','B'])for(const k of K){
   let el=$('p'+col+k);if(!el){el=document.createElement('div');el.id='p'+col+k;el.className='pc ghost';el.innerHTML=svg(col,k);$('board').appendChild(el)}
-  const p=viewPos(col)[k];
-  if(p===null){el.classList.add('ghost');continue}
+  const p=vp[col][k];
+  if(p==null){el.classList.add('ghost');continue}
   const share=at[p].length>1,idx=at[p].indexOf(col+k),r=Math.floor(p/NC),c=p%NC;
   const dx=share?(idx?22:-22):0,cw='((100% - 24px)/7)',ch='((100% - 18px)/5)';
   el.style.left=`calc(3px + ${c}*(${cw} + 3px))`;
@@ -491,8 +652,9 @@ function render(){
   el.style.width=`calc${cw}`;el.style.height=`calc${ch}`;
   el.style.transform=`translate(${dx}%,0)`;
   const mine=S.phase==='move'&&col===S.mover;
+  const picked=S.phase==='pick'&&col===S.human&&S.picks&&S.picks.includes(k);
   el.classList.toggle('sm',share);el.classList.toggle('must',mine&&S.plan[k]===null);el.classList.remove('ghost');
-  el.classList.toggle('sel',mine&&S.sel===k);
+  el.classList.toggle('sel',(mine&&S.sel===k)||picked);
  }
  // ladica za prvi korak
  const tr=$('tray');
@@ -501,24 +663,31 @@ function render(){
  }else tr.innerHTML='';
  // rezultat
  const nm=c=>(c===S.human?T('you'):S.mode==='ai'?T('cpu'):T('opp'))+` · ${nameL(c)}`;
- $('score').innerHTML=['W','B'].map(c=>`<div class="pl ${c}"><div class="nm"><i></i>${nm(c)}</div><div class="pt">${S.score[c]}</div><div class="nd">${S.phase==='over'?'&nbsp;':T('toWin',need(c))}</div></div>`).join('')+`<div class="fr">${T('grayLeft')} <b>${free()}</b></div>`;
+ const fin=S.phase==='over';
+ $('score').innerHTML=['W','B'].map(c=>`<div class="pl ${c}"><div class="nm"><i></i>${nm(c)}</div><div class="pt">${S.score[c]}${fin&&S.over.why.k==='duel'&&S.over.win===c?' <small>(+1)</small>':''}</div><div class="nd">${fin?'&nbsp;':T('toWin',Math.max(0,GOAL-S.score[c]))}</div></div>`).join('')+`<div class="fr">${T('grayLeft')} <b>${free()}</b>${!fin&&S.step>0&&S.exin!=null&&S.exin<99?`<br>${T('exIn',S.exin)}`:''}</div>`;
  // status
  let st='',sm='';
  const net=S.mode==='net',off=net&&NET&&(!NET.conn||!NET.oppOn)&&S.phase!=='lobby'?(!NET.conn?T('offConn'):T('offOpp')):'';
  const last=lastText();
  if(S.phase==='lobby'){st=T('lobbySt',NET?NET.code:'');sm=T('lobbySm')}
- else if(S.phase==='wait'){st=T('waitSt',S.step+1);sm=T('waitSm')}
+ else if(S.phase==='wait'){
+  if(S.gph==='pick'){st=T('pickSt',S.step+1);sm=S.needs===false?T('pickWait'):T('waitSm')}
+  else if(S.gph==='duel1'||S.gph==='duel2'){st=T('duelT');sm=T('duelWait')}
+  else{st=T('waitSt',S.step+1);sm=T('waitSm')}}
  else if(S.phase==='over'){const w=S.over.win;st=!w?T('endDraw'):w===S.human?T('endYou'):net?T('endOpp'):T('endCpu')}
+ else if(S.phase==='pick'){st=T('pickSt',S.step+1);sm=(last?last+' ':'')+T('pickSm')}
+ else if(S.phase==='duel1'||S.phase==='duel2'){st=T('duelT');sm=T('duelSm')}
  else if(S.phase==='move'){
   st=T('stepYou',S.step+1);
-  const must=S.step>0?K.filter(k=>S.can[S.pos[S.mover][k]]).length:0;
-  sm=S.step===0?T('smFirst'):(must?T(must===1?'mustOne':'mustMany'):'')+T('smMove');
+  const mv=S.mover,mustK=S.step>0?active(S,mv).filter(k=>S.can[S.pos[mv][k]]):[];
+  const stuck=mustK.filter(k=>allowed(S,mv,k).length===1).length;
+  sm=S.step===0?T('smFirst'):(exList(S).length?T('exSm')+' ':'')+(mustK.length>stuck?T(mustK.length-stuck===1?'mustOne':'mustMany'):'')+(stuck?T('rmWarn',stuck)+' ':'')+T('smMove');
   if(net&&S.oppSent)sm=T('oppSent')+sm;
   if(last)sm=last+' '+sm;
  } else if(S.mode==='tut'){st=last?T('revealed'):'';sm=last}
- if(S.note)sm=S.note+' '+sm;
+ if(S.note)sm=`<b class="warn">${S.note}</b> `+sm;
  $('status').innerHTML=`${st}<small>${sm}${off}</small>`;
- $('ok').disabled=!valid();
+ $('ok').disabled=S.phase==='pick'?!pickReady():!valid();
  $('resign').disabled=S.phase==='over'||S.phase==='lobby'||S.mode==='tut';
  $('log').innerHTML=S.log.map(l=>`<li>${logText(l)}</li>`).join('')||`<li style="list-style:none;margin-left:-22px">${T('logEmpty')}</li>`;
  $('log').setAttribute('reversed','');$('log').setAttribute('start',S.log.length);
@@ -574,7 +743,10 @@ $('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  const a=b.dataset.a;
  if(a==='start'){netLeave();TUT&&tutExit();start()}
  else if(a==='setup')setup();
- else if(a==='close'){closeOv();if(S&&S.phase==='lobby')netLobby();else if(!S)setup()}
+ else if(a==='close'){closeOv();if(S&&S.phase==='lobby')netLobby();else if(!S)setup();else if(S.gph&&S.gph.startsWith('duel')&&!S.over)duelCard()}
+ else if(a==='dsel'){S.dsel=b.dataset.v;duelCard()}
+ else if(a==='dok'){S.dsel&&duelConfirm(S.dsel)}
+ else if(a==='dgo'){duelConfirm(b.dataset.v==='1')}
  else if(a==='resign'&&S.mode==='net'){closeOv();netSend({t:'resign'})}
  else if(a==='create'){netStart({t:'create'})}
  else if(a==='join'){const c=$('jcode').value.trim().toUpperCase();if(c.length!==4){netErr(T('code4'));return}netStart({t:'join',code:c})}
@@ -585,21 +757,21 @@ $('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  else if(a==='resign'){end(opp(S.human),{k:'resign',c:S.human})}
 });
 $('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='jcode'){e.preventDefault();$('card').querySelector('[data-a=join]').click()}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('ov').classList.contains('show')&&valid())confirm()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('ov').classList.contains('show')&&(valid()||pickReady()))confirm()});
 
 // ---- vodič ----
 const Q=l=>(NR-+l[1])*NC+COLS.indexOf(l[0]);
 const P=o=>{const r={};for(const k of K)r[k]=Q(o[k]);return r};
 let TUT=null;
 const LS=[
- {hr:{t:'Dobro došao',x:'Naslijepo se igra na ploči od 7 × 5 polja. Ti igraš <b>bijelim</b> figurama: dva kruga i dva trokuta. Protivnik ima iste takve, crne. Kroz šest kratkih koraka naučit ćeš sve što treba.'},
-  en:{t:'Welcome',x:'Naslijepo ("blindly") is played on a board of 7 × 5 squares. You play the <b>white</b> pieces: two circles and two triangles. Your opponent has the same pieces in black. Six short steps will teach you everything you need.'}},
- {hr:{t:'Postavljanje',x:'U prvom koraku svaku figuru staviš na bilo koje polje. Klikni figuru u ladici ispod ploče, pa polje na ploči. Kad su sve četiri na ploči, klikni <b>Potvrdi potez</b>.',
+ {hr:{t:'Dobro došao',x:'Naslijepo se igra na ploči od 7 × 5 polja. Ti igraš <b>bijelim</b> figurama: dva kruga i dva trokuta. Protivnik ima iste takve, crne. Kroz nekoliko kratkih koraka naučit ćeš osnove.'},
+  en:{t:'Welcome',x:'Naslijepo ("blindly") is played on a board of 7 × 5 squares. You play the <b>white</b> pieces: two circles and two triangles. Your opponent has the same pieces in black. A few short steps will teach you the basics.'}},
+ {hr:{t:'Postavljanje',x:'U prvom koraku figure postavljaš na ploču. Bijeli ne smije na tamniji blok desno, crni ne smije na svjetliji blok lijevo; ostala polja su za sve. Klikni figuru u ladici ispod ploče, pa polje na ploči. Kad su sve četiri na ploči, klikni <b>Potvrdi potez</b>.',
    after:()=>'Oba poteza otkrila su se <b>istovremeno</b>. Protivnik nije vidio gdje stavljaš figure, a ni ti njegove. Zato se igra zove Naslijepo.'},
-  en:{t:'Placing',x:'On the first step you put each piece on any square. Click a piece in the tray below the board, then a square. When all four are on the board, click <b>Confirm move</b>.',
+  en:{t:'Placing',x:'On the first step you place your pieces. White may not use the darker block on the right and black may not use the lighter block on the left; the other squares are open to both. Click a piece in the tray below the board, then a square. When all four are on the board, click <b>Confirm move</b>.',
    after:()=>'Both moves were revealed <b>at the same time</b>. Your opponent did not see where you placed your pieces, and you did not see theirs. That is why the game is called Naslijepo: blindly.'},
   fresh:true,ok:()=>true,
-  black:()=>{const w=K.map(k=>S.plan[k]),f=['F4','B5','G1','E5','A1','G3','C1','A3'].map(Q).filter(i=>!w.includes(i));return {c1:f[0],c2:f[1],t1:f[2],t2:f[3]}}},
+  black:()=>{const w=K.map(k=>S.plan[k]),f=['F4','B5','G1','E5','A1','G3','C1','D2'].map(Q).filter(i=>!w.includes(i));return {c1:f[0],c2:f[1],t1:f[2],t2:f[3]}}},
  {hr:{t:'Kretanje',x:'Od sada se svaka figura smije pomaknuti <b>jedno polje u bilo kojem smjeru</b>, i dijagonalno. Klikni svoj krug na označenom polju C3, pa jedno od ponuđenih polja. Zatim potvrdi.',
    hint:'Pomakni krug koji stoji na C3.',after:()=>'Tako je. Figure koje ne pomakneš jednostavno ostaju gdje jesu.'},
   en:{t:'Moving',x:'From now on each piece may move <b>one square in any direction</b>, diagonals included. Click your circle on the highlighted square C3, then one of the offered squares. Then confirm.',
@@ -607,21 +779,21 @@ const LS=[
   scen:{W:{c1:'C3',c2:'A1',t1:'A5',t2:'G1'},B:{c1:'F4',c2:'G5',t1:'E1',t2:'D5'}},goal:['C3'],
   ok:()=>S.plan.c1!==Q('C3'),black:()=>({...S.pos.B})},
  {hr:{t:'Sudar istih oblika',x:'Kad se bijela i crna figura nađu na istom polju, to je <b>sudar</b>. Crni krug stoji na D3. Pomakni svoj krug s C3 na D3. (U ovom primjeru crni ostaje na mjestu.)',
-   hint:'Krug s C3 treba otići na D3, gdje stoji crni krug.',after:()=>'<span class="good">Krug na krug: isti oblik, pa bod dobiva bijeli.</span> Polje sudara postalo je bijelo i <b>poništeno</b> je.'},
+   hint:'Krug s C3 treba otići na D3, gdje stoji crni krug.',after:()=>'<span class="good">Krug na krug: isti oblik, pa bod dobiva bijeli.</span> Bijeli je <b>osvojio</b> to polje: postalo je bijelo i na njega se više ne staje.'},
   en:{t:'Same-shape collision',x:'When a white and a black piece end up on the same square, that is a <b>collision</b>. The black circle is on D3. Move your circle from C3 to D3. (In this example black stays put.)',
-   hint:'The circle on C3 has to go to D3, where the black circle is.',after:()=>'<span class="good">Circle meets circle: same shape, so white scores.</span> The square turned white and is now <b>cancelled</b>.'},
+   hint:'The circle on C3 has to go to D3, where the black circle is.',after:()=>'<span class="good">Circle meets circle: same shape, so white scores.</span> White has <b>won</b> that square: it turned white and nobody may step on it again.'},
   scen:{W:{c1:'C3',c2:'A1',t1:'A5',t2:'G1'},B:{c1:'D3',c2:'G5',t1:'E1',t2:'D5'}},goal:['D3'],
   ok:()=>S.plan.c1===Q('D3'),black:()=>({...S.pos.B})},
  {hr:{t:'Sudar različitih oblika',x:'Sad pomakni svoj <b>trokut</b> s E2 na F2, gdje stoji crni krug.',
-   hint:'Trokut s E2 treba otići na F2.',after:()=>'Trokut na krug: različiti oblici, pa bod dobiva <b>crni</b>. Bijeli dakle traži sudare istih oblika, a crni sudare različitih. Kad igraš crnima, ciljevi su obrnuti.'},
+   hint:'Trokut s E2 treba otići na F2.',after:()=>'Trokut na krug: različiti oblici, pa polje osvaja <b>crni</b>. Bijeli dakle traži sudare istih oblika, a crni sudare različitih. Kad igraš crnima, ciljevi su obrnuti.'},
   en:{t:'Different-shape collision',x:'Now move your <b>triangle</b> from E2 to F2, where the black circle is.',
-   hint:'The triangle on E2 has to go to F2.',after:()=>'Triangle meets circle: different shapes, so <b>black</b> scores. White looks for same-shape collisions and black for different-shape ones. When you play black, the goals are reversed.'},
+   hint:'The triangle on E2 has to go to F2.',after:()=>'Triangle meets circle: different shapes, so <b>black</b> wins the square. White looks for same-shape collisions and black for different-shape ones. When you play black, the goals are reversed.'},
   scen:{can:{D3:'W'},score:{W:1,B:0},W:{c1:'C4',c2:'A1',t1:'E2',t2:'G1'},B:{c1:'C2',c2:'F2',t1:'A5',t2:'G5'}},goal:['F2'],
   ok:()=>S.plan.t1===Q('F2'),black:()=>({...S.pos.B})},
- {hr:{t:'Poništeno polje',x:'Tvoj trokut stoji na poništenom polju F2 i <b>mora ga napustiti</b>. Na bijela i crna polja više nitko ne smije stati. Pomakni trokut na jedno od ponuđenih polja i potvrdi.',
-   after:()=>'Odlično. Ako figura nema slobodnog susjednog polja, smije skočiti na bilo koje slobodno polje.'},
-  en:{t:'Cancelled square',x:'Your triangle is on the cancelled square F2 and <b>must leave it</b>. Nobody may step on white or black squares again. Move the triangle to one of the offered squares and confirm.',
-   after:()=>'Well done. If a piece has no free neighbouring square, it may jump to any free square.'},
+ {hr:{t:'Osvojeno polje',x:'Tvoj trokut stoji na osvojenom polju F2 i <b>mora ga napustiti</b>. Na bijela i crna polja više nitko ne smije stati. Pomakni trokut na jedno od ponuđenih polja i potvrdi.',
+   after:()=>'Odlično. Figura koja nema kamo izaći ostaje na osvojenom polju i <b>uklanja se iz igre</b>, zato pazi da ne ostaneš opkoljen.'},
+  en:{t:'Won square',x:'Your triangle is on the won square F2 and <b>must leave it</b>. Nobody may step on white or black squares again. Move the triangle to one of the offered squares and confirm.',
+   after:()=>'Well done. A piece with nowhere to go stays on the won square and is <b>removed from the game</b>, so try not to get boxed in.'},
   cont:true,goal:[],ok:()=>true,
   black:()=>{const b={...S.pos.B},w=K.map(k=>S.plan[k]);b.c2=allowed(S,'B','c2').find(i=>!w.includes(i)&&!Object.values(b).includes(i));return b}},
  {hr:{t:'Pogađanje',x:'U pravoj igri i protivnik se miče u isto vrijeme. Crni trokut na D3 sigurno će se pomaknuti, ali ne znaš kamo. Pokušaj ga uloviti svojim trokutom s C3: <b>pogodi</b> na koje će polje otići.',
@@ -630,16 +802,16 @@ const LS=[
    after:h=>h.length&&h.some(x=>x.win==='W')?'<span class="good">You got it!</span> That is the heart of the game: predicting where your opponent will go.':`Missed: the black triangle went to ${lab(S.pos.B.t1)}. Don't worry, that is the heart of the game: predicting where your opponent will go.`},
   scen:{W:{c1:'A1',c2:'G1',t1:'C3',t2:'A5'},B:{c1:'G5',c2:'F1',t1:'D3',t2:'E5'}},goal:['D3'],
   ok:()=>true,black:()=>{const b={...S.pos.B},o=['C4','D4','C2','D2'].map(Q);b.t1=rnd(o);return b}},
- {hr:{t:'Kako se pobjeđuje',x:'Svaki bod poništava jedno sivo polje, pa protivnik može skupiti najviše onoliko bodova koliko je još sivih polja. Igra završava čim tvoj broj bodova postane veći od protivnikovih bodova plus broja preostalih sivih polja. Uz rezultat vidiš i koliko ti još treba do sigurne pobjede.<br><br>Možeš se i predati, a ako netko ne može smjestiti sve figure, pobjeđuje onaj s više bodova.'},
-  en:{t:'How to win',x:'Every point cancels one gray square, so your opponent can score at most as many points as there are gray squares left. The game ends as soon as your points exceed your opponent\'s points plus the number of gray squares left. Next to the score you can also see how many points you still need to secure the win.<br><br>You can also resign, and if someone cannot place all their pieces, the player with more points wins.'},last:true},
+ {hr:{t:'Kako se pobjeđuje',x:'Pobjeđuje tko prvi osvoji <b>18 polja</b>. Ako sudar više nigdje nije moguć, pobjeđuje onaj s više polja, a kod izjednačenja odlučuje kratki završni dvoboj na dva polja.<br><br>Ako u nekom dijelu ploče predugo nema sudara ili se raspored ponovi, slijedi <b>izvanredni korak</b>: svatko izabere jednu figuru, a one ostaju ili skaču jedna na drugu. Detalje imaš u pravilima.'},
+  en:{t:'How to win',x:'The first player to win <b>18 squares</b> wins. If no collision is possible anywhere, the player with more squares wins, and a tie is settled by a short final duel on two squares.<br><br>If part of the board goes too long without a collision, or a position repeats, a <b>showdown step</b> follows: each player picks one piece, and the two either stay or jump onto each other. The rules have the details.'},last:true},
 ];
 const LT=L=>L[lang]||L.hr;
 function tutStart(){netLeave();closeOv();$('title').classList.remove('show');$('rules').classList.remove('show');
  document.querySelectorAll('.pc').forEach(e=>e.remove());
- S={mode:'tut',human:'W',mover:'W',step:0,pos:{W:empty(),B:empty()},can:{},score:{W:0,B:0},over:null,log:[],pend:{},hits:[],lastH:null,note:'',phase:'view',goal:[]};
+ S=fresh('tut','W');S.phase='view';S.goal=[];
  TUT={i:0,done:false,hint:false};tutShow()}
 function tutExit(){TUT=null;document.body.classList.remove('tut');$('coach').hidden=true;if(S)S.goal=[]}
-function tutLesson(){const L=LS[TUT.i];TUT.done=false;TUT.hint=false;S.lastH=null;S.hits=[];
+function tutLesson(){const L=LS[TUT.i];TUT.done=false;TUT.hint=false;S.lastH=null;S.lastRm=[];S.hits=[];S.ex=[];S.gph='move';if(!L.cont)S.reg={};
  if(L.ok){
   if(L.fresh){S.step=0;S.pos={W:empty(),B:empty()};S.can={}}
   else if(L.scen){const c=L.scen;S.step=Math.max(S.step,1);S.pos={W:P(c.W),B:P(c.B)};S.can={};for(const l in c.can||{})S.can[Q(l)]=c.can[l];S.score={...(c.score||{W:0,B:0})}}
@@ -699,14 +871,18 @@ function netState(g){
  const old=S&&S.mode==='net'?S:null,newGame=!old||old.human!==g.color||(g.step===0&&old.step>0)||(old.over&&!g.over);
  if(newGame)document.querySelectorAll('.pc').forEach(e=>e.remove());
  const was=old?{phase:old.phase,step:old.step,over:old.over}:null;
- const phase=g.over?'over':!g.ready?'lobby':g.mine?'wait':'move';
- const keep=old&&!newGame&&old.step===g.step&&old.phase==='move'&&phase==='move';
+ const phase=g.over?'over':!g.ready?'lobby':(g.sent||!g.needs)?'wait':g.phase;
+ const keep=old&&!newGame&&old.step===g.step&&old.phase==='move'&&phase==='move'&&old.gph===g.phase;
+ const keepPick=old&&!newGame&&old.step===g.step&&old.phase==='pick'&&phase==='pick';
  const F={mode:'net',human:g.color,mover:g.color,step:g.step,pos:g.pos,can:g.can,score:g.score,over:g.over,log:g.log,pend:{},
-  hits:old&&old.step===g.step?old.hits:g.hits,lastH:g.step?g.last:null,note:old&&old.step===g.step?old.note:'',mine:g.mine,oppSent:g.opp_sent,rematch:g.rematch,phase};
+  hits:old&&old.step===g.step?old.hits:g.hits,lastH:g.step?g.last:null,lastRm:g.step&&g.log[0]?g.log[0].rm||[]:[],note:old&&old.step===g.step?old.note:'',mine:g.mine,oppSent:g.opp_sent,rematch:g.rematch,phase,
+  gph:g.phase,ex:g.ex||[],exin:g.exin,duel:g.duel,needs:g.needs,dsel:old&&!newGame?old.dsel:null};
  if(keep){F.plan=old.plan;F.sel=old.sel}
+ if(keepPick)F.picks=old.picks;
  // isti objekt S dok traje partija (end() provjerava da se S nije promijenio)
  if(old&&!newGame){for(const k of Object.keys(old))delete old[k];S=Object.assign(old,F)}else S=F;
  if(!keep&&phase==='move')beginMove();
+ if(phase==='pick'&&!keepPick)S.picks=S.ex.map(e=>e[g.color]??null);
  const stepped=!was||was.step!==g.step;
  if(was&&stepped&&g.step>0&&!newGame)sfxReveal(g.hits.map(i=>g.can[i]));
  if(was&&was.phase==='lobby'&&phase==='move')sfx('join');
@@ -715,6 +891,7 @@ function netState(g){
  if(phase!=='over'&&(newGame||was.phase==='lobby'))closeOv();
  if(stepped&&phase!=='over'&&$('ov').classList.contains('show')&&$('card').querySelector('[data-a=rematch]'))closeOv();
  render();
+ if(g.phase.startsWith('duel')&&phase!=='over'&&(!was||was.phase!==phase||!$('ov').classList.contains('show')))duelCard();
 }
 
 start();
@@ -729,7 +906,7 @@ $('play').focus();
 {const q=new URLSearchParams(location.search).get('p'),sv=JSON.parse(ss.get(SAVE)||'null');
  if(sv&&/^https?:$/.test(location.protocol)&&(!q||q.toUpperCase()===sv.code)){NET={conn:false,oppOn:false,code:sv.code,token:sv.token};netOpen()}
  else if(q){$('title').classList.remove('show');cfg.mode='net';setup();netStart({t:'join',code:q.toUpperCase()})}}
-window.__game={get S(){return S},get NET(){return NET},allowed,combos,randCombo,clash,aiMove,clickSq,confirm,cfg,start,setLang};
+window.__game={get S(){return S},get NET(){return NET},allowed,combos,randCombo,outcome,aiMove,clickSq,confirm,cfg,start,setLang,minRemoved,removedN,regions,duelConfirm,resolve,applyPicks,fresh,set S(v){S=v}};
 }
 </script>
 </body>
