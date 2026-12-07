@@ -101,7 +101,7 @@ html[lang=hr] .L-en,html[lang=en] .L-hr{display:none!important}
 .rh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}.rh h2{margin:0!important}
 .table{min-height:100vh}
 #title{z-index:7;background:radial-gradient(120% 90% at 30% 0%,#1a5a51 0%,var(--felt) 45%,var(--felt2) 100%);color:#eef5f2}
-#rules{z-index:8}
+#rules,#news{z-index:8}
 .tw{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 16px;gap:18px}
 .tb{width:min(78vw,420px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
 .tn{font-size:clamp(44px,9vw,96px);font-weight:800;letter-spacing:-.02em}
@@ -265,13 +265,61 @@ body.tut .boardbox{width:min(100%,max(240px,calc((100dvh - var(--ch,200px) - 210
  </div>
  </div></div>
 
+<div class="screen" id="news" role="dialog" aria-label="Novosti / What's new">
+ <div class="band"><div class="rules">
+  <div class="rh"><h2><span class="L-hr">Novosti</span><span class="L-en" lang="en">What's new</span></h2><div class="acts"><button class="btn" id="closenews"><span class="L-hr">Natrag</span><span class="L-en" lang="en">Back</span></button></div></div>
+  <div class="L-hr">
+  <h3>7. 12. 2026</h3>
+  <ul>
+   <li>Pravila usklađena s opisom originalne igre: početne zone u prvom koraku, uklanjanje figura koje ne mogu izaći s osvojenog polja, izvanredni korak, pobjeda s 18 polja i završni dvoboj kod izjednačenja.</li>
+   <li>Ovaj popis novosti.</li>
+  </ul>
+  <h3>5. 12. 2026</h3>
+  <ul>
+   <li>Engleski jezik: zastavice u gornjem desnom kutu naslovnog zaslona.</li>
+   <li>Ikona stranice: sivo polje s bijelim krugom i crnim trokutom.</li>
+   <li>Vodič na mobitelu stane na jedan ekran.</li>
+  </ul>
+  <h3>4. 12. 2026</h3>
+  <ul>
+   <li>Online igra protiv prijatelja preko koda ili poveznice, s revanšem i automatskim ponovnim spajanjem.</li>
+   <li>Interaktivni vodič „Kako se igra”.</li>
+   <li>Zvučni efekti i gumb za isključivanje zvuka.</li>
+   <li>Naslovni zaslon, pravila na zasebnom zaslonu i dnevnik poteza iza gumba.</li>
+   <li>Igra je dobila ime Naslijepo.</li>
+  </ul>
+  </div>
+  <div class="L-en" lang="en">
+  <h3>7 Dec 2026</h3>
+  <ul>
+   <li>Rules aligned with the original game description: start zones on the first step, removal of pieces that cannot leave a won square, the showdown step, a win at 18 squares and a final duel on a tie.</li>
+   <li>This list of news.</li>
+  </ul>
+  <h3>5 Dec 2026</h3>
+  <ul>
+   <li>English language: flags in the top right corner of the title screen.</li>
+   <li>Page icon: a gray square with a white circle and a black triangle.</li>
+   <li>The tutorial fits on one phone screen.</li>
+  </ul>
+  <h3>4 Dec 2026</h3>
+  <ul>
+   <li>Online play against a friend with a code or a link, with rematch and automatic reconnecting.</li>
+   <li>Interactive “How to play” tutorial.</li>
+   <li>Sound effects and a mute button.</li>
+   <li>Title screen, rules on a separate screen and the move log behind a button.</li>
+   <li>The game got its name, Naslijepo.</li>
+  </ul>
+  </div>
+ </div></div>
+</div>
+
 <div class="screen show" id="title" aria-label="Naslijepo">
  <div class="lang" role="group" aria-label="Jezik / Language"><button data-l="hr" aria-pressed="true" aria-label="Hrvatski" title="Hrvatski"><svg viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="10" fill="#ff0000"/><rect y="10" width="60" height="10" fill="#fff"/><rect y="20" width="60" height="10" fill="#171796"/><path d="M24 7h12v9.5a6 6 0 0 1-12 0z" fill="#ff0000" stroke="#171796" stroke-width=".6"/><clipPath id="hrsh"><path d="M24 7h12v9.5a6 6 0 0 1-12 0z"/></clipPath><g clip-path="url(#hrsh)"><rect x="26.4" y="7.0" width="2.4" height="2.4" fill="#fff"/><rect x="31.2" y="7.0" width="2.4" height="2.4" fill="#fff"/><rect x="24.0" y="9.4" width="2.4" height="2.4" fill="#fff"/><rect x="28.8" y="9.4" width="2.4" height="2.4" fill="#fff"/><rect x="33.6" y="9.4" width="2.4" height="2.4" fill="#fff"/><rect x="26.4" y="11.8" width="2.4" height="2.4" fill="#fff"/><rect x="31.2" y="11.8" width="2.4" height="2.4" fill="#fff"/><rect x="24.0" y="14.2" width="2.4" height="2.4" fill="#fff"/><rect x="28.8" y="14.2" width="2.4" height="2.4" fill="#fff"/><rect x="33.6" y="14.2" width="2.4" height="2.4" fill="#fff"/><rect x="26.4" y="16.6" width="2.4" height="2.4" fill="#fff"/><rect x="31.2" y="16.6" width="2.4" height="2.4" fill="#fff"/></g></svg></button><button data-l="en" aria-pressed="false" aria-label="English" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uks"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="ukt"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#uks)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukt)" stroke="#c8102e" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></g></svg></button></div>
  <div class="tw">
   <svg class="tb" viewBox="-3 -3 156 112" role="img" aria-label="Ploča s figurama"><rect x="-3" y="-3" width="156" height="112" rx="3" fill="#3b3b3b"/><rect x="0" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="22" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="44" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="66" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="88" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="110" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="132" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="0" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="22" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="44" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="66" y="22" width="20" height="20" fill="#000"/><rect x="88" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="110" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="132" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="0" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="22" y="44" width="20" height="20" fill="#f8f6ee"/><rect x="44" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="66" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="88" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="110" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="132" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="0" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="22" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="44" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="66" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="88" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="110" y="66" width="20" height="20" fill="#f8f6ee"/><rect x="132" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="0" y="88" width="20" height="20" fill="#000"/><rect x="22" y="88" width="20" height="20" fill="#a8a8a8"/><rect x="44" y="88" width="20" height="20" fill="#a8a8a8"/><rect x="66" y="88" width="20" height="20" fill="#a8a8a8"/><rect x="88" y="88" width="20" height="20" fill="#a8a8a8"/><rect x="110" y="88" width="20" height="20" fill="#a8a8a8"/><rect x="132" y="88" width="20" height="20" fill="#a8a8a8"/><circle cx="54" cy="32" r="7" fill="#f7f5ef" stroke="#111" stroke-width="1.6"/><polygon points="98,3 106,17 90,17" fill="#141414" stroke="#e8e8e8" stroke-width="1.4"/><circle cx="120" cy="76" r="7" fill="#141414" stroke="#e8e8e8" stroke-width="1.6"/><polygon points="32,47 40,61 24,61" fill="#f7f5ef" stroke="#111" stroke-width="1.4"/><circle cx="76" cy="54" r="7" fill="#f7f5ef" stroke="#111" stroke-width="1.6"/><polygon points="142,25 150,39 134,39" fill="#141414" stroke="#e8e8e8" stroke-width="1.4"/></svg>
   <h1 class="tn">Naslijepo</h1>
   <p class="tt"><span class="L-hr">Tajni potezi, istovremeno otkrivanje. Osvoji 18 polja prije protivnika.</span><span class="L-en" lang="en">Secret moves, simultaneous reveal. Win 18 squares before your opponent does.</span></p>
-  <div class="tbtn"><button class="btn big" id="play"><span class="L-hr">Igraj</span><span class="L-en" lang="en">Play</span></button><button class="btn gh" id="titletut"><span class="L-hr">Kako se igra</span><span class="L-en" lang="en">How to play</span></button><button class="btn gh" id="titlerules"><span class="L-hr">Pravila igre</span><span class="L-en" lang="en">Rules</span></button></div>
+  <div class="tbtn"><button class="btn big" id="play"><span class="L-hr">Igraj</span><span class="L-en" lang="en">Play</span></button><button class="btn gh" id="titletut"><span class="L-hr">Kako se igra</span><span class="L-en" lang="en">How to play</span></button><button class="btn gh" id="titlerules"><span class="L-hr">Pravila igre</span><span class="L-en" lang="en">Rules</span></button><button class="btn gh" id="titlenews"><span class="L-hr">Novosti</span><span class="L-en" lang="en">What's new</span></button></div>
  </div>
 </div>
 <div class="ov" id="ov"><div class="card" id="card"></div></div>
@@ -737,7 +785,7 @@ $('showlog').addEventListener('click',()=>{$('logbox').hidden=!$('logbox').hidde
 $('showrules').addEventListener('click',()=>{$('rules').classList.add('show');$('closerules').focus()});
 $('closerules').addEventListener('click',()=>$('rules').classList.remove('show'));
 document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('rules').classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('rules').classList.remove('show');$('news').classList.remove('show')}});
 $('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.s){cfg[b.dataset.s]=b.dataset.v;setup();return}
  const a=b.dataset.a;
@@ -902,6 +950,8 @@ $('rulestut').addEventListener('click',()=>{tutStart();tutLesson()});
 $('coach').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||!TUT)return;const t=b.dataset.t;
  if(t==='next')tutNext();else if(t==='menu'){tutExit();$('title').classList.add('show');$('play').focus()}else if(t==='ai'){tutExit();cfg.mode='ai';setup()}});
 $('titlerules').addEventListener('click',()=>{$('rules').classList.add('show');$('closerules').focus()});
+$('titlenews').addEventListener('click',()=>{$('news').classList.add('show');$('closenews').focus()});
+$('closenews').addEventListener('click',()=>{$('news').classList.remove('show');$('titlenews').focus()});
 $('play').focus();
 {const q=new URLSearchParams(location.search).get('p'),sv=JSON.parse(ss.get(SAVE)||'null');
  if(sv&&/^https?:$/.test(location.protocol)&&(!q||q.toUpperCase()===sv.code)){NET={conn:false,oppOn:false,code:sv.code,token:sv.token};netOpen()}
