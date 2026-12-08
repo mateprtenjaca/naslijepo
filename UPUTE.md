@@ -8,6 +8,7 @@ Ovo je Python server (FastAPI) koji služi stranicu igre i vodi online partije z
 |---|---|
 | `main.py` | Server: stranica, WebSocket `/ws`, stvaranje i pridruživanje partijama, revanš |
 | `game.py` | Pravila igre (provjera poteza, sudari, bodovi, kraj) |
+| `tournament.py` | Turnir na ispadanje (prijave, ždrijeb, kola); WebSocket `/tws` u `main.py` |
 | `static/index.html` | Stranica igre (protiv računala + online) |
 | `requirements.txt` | Python paketi |
 | `render.yaml`, `.python-version` | Postavke za Render |
@@ -26,6 +27,8 @@ uvicorn main:app --reload
 ```
 
 Otvori http://localhost:8000 u dva prozora (ili jedan običan i jedan privatni). U prvom: **Igraj → Online → Napravi partiju**. U drugom upiši kod i klikni **Pridruži se**.
+
+Turnir: **Turnir → Napravi turnir** u jednom prozoru, a u ostalima upiši kod od 5 slova i ime. Turniri se, kao i partije, čuvaju u memoriji servera, pa se gube ako se server ponovno pokrene (npr. nakon nove objave).
 
 Da bi igrao s nekim na istoj Wi-Fi mreži, pokreni `uvicorn main:app --host 0.0.0.0` i neka on otvori `http://TVOJA-IP-ADRESA:8000`.
 

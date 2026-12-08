@@ -67,6 +67,8 @@ class Game:
         self.code = code
         self.tokens = {}  # boja -> tajni token igrača
         self.rematch = set()
+        self.tour = None  # kod turnira ako je ovo meč turnira
+        self.names = {}  # boja -> ime igrača (samo u turniru)
         self.reset()
 
     def reset(self):
@@ -395,4 +397,5 @@ class Game:
             "needs": self.needs(col),
             "opp_sent": o in self.pend,
             "rematch": sorted(self.rematch),
+            "tour": self.tour, "names": self.names,
         }
