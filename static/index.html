@@ -166,7 +166,8 @@ body.tut .tray button{width:48px;height:48px}
 body.tut .tray button svg{width:28px;height:28px}
 }
 /* igra na mobitelu: cijeli zaslon bez skrolanja, ploča zauzme preostalu visinu */
-html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
+html,body{-webkit-text-size-adjust:100%}
+*,*::before,*::after{touch-action:manipulation}
 @media(max-width:900px){
 .table{height:100vh;height:100dvh;min-height:0;padding:calc(max(10px,env(safe-area-inset-top)) + 56px) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));flex-direction:column;align-items:stretch;overflow:hidden}
 .corner{top:max(10px,env(safe-area-inset-top))}
@@ -331,7 +332,7 @@ body.tut .side{flex-basis:auto;align-self:end}
   <h3>8. 12. 2026</h3>
   <ul>
    <li>Na mobitelu cijela igra stane na ekran: ploča se smanji ili poveća prema visini zaslona, pa je gumb „Potvrdi potez” uvijek vidljiv bez skrolanja. Na položenom mobitelu ploča je lijevo, a rezultat i gumbi desno.</li>
-   <li>Zumiranje prstima i dvostrukim dodirom isključeno je na mobitelu.</li>
+   <li>Zumiranje prstima i dvostrukim dodirom isključeno je na mobitelu (dodatni popravak za iPhone Safari).</li>
   </ul>
   <h3>7. 12. 2026</h3>
   <ul>
@@ -357,7 +358,7 @@ body.tut .side{flex-basis:auto;align-self:end}
   <h3>8 Dec 2026</h3>
   <ul>
    <li>On phones the whole game fits the screen: the board scales to the screen height, so the "Confirm move" button is always visible without scrolling. In landscape the board sits on the left with the score and buttons on the right.</li>
-   <li>Pinch and double-tap zoom are disabled on phones.</li>
+   <li>Pinch and double-tap zoom are disabled on phones (extra fix for iPhone Safari).</li>
   </ul>
   <h3>7 Dec 2026</h3>
   <ul>
@@ -397,6 +398,7 @@ body.tut .side{flex-basis:auto;align-self:end}
 /* bez zumiranja na mobitelu (iOS Safari zanemaruje user-scalable=no) */
 for(const t of ['gesturestart','gesturechange','gestureend'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+{let lt=0;document.addEventListener('touchend',e=>{if(e.touches.length||e.changedTouches.length!==1)return;const n=Date.now(),q=n-lt<350;lt=n;if(!q||e.target.closest('input,textarea,select'))return;e.preventDefault();const b=e.target.closest('button,a,[data-t],[data-a]');if(b)b.click()},{passive:false})}
 {
 const $=id=>document.getElementById(id);
 const COLS='ABCDEFG', SYM={c:'○',t:'△'};
