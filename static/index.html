@@ -220,6 +220,47 @@ body.tut .side{flex-basis:auto;align-self:end}
 .side .acts #ok{flex-basis:100%}
 .log{max-height:none}
 }
+/* turnir */
+#tour{z-index:8;background:radial-gradient(120% 90% at 30% 0%,#1a5a51 0%,var(--felt) 45%,var(--felt2) 100%);color:#eef5f2}
+.tour{max-width:1100px;margin:0 auto;padding-top:48px}
+.tour h2{font-size:clamp(28px,4.5vw,42px);margin-bottom:6px}
+.tour .sub{color:#b9d3cc;margin:0 0 18px;max-width:720px}
+.tforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;max-width:820px}
+.tcard{background:#fbfaf6;color:#14201e;border-radius:16px;padding:20px}
+.tcard h3{font-size:21px;margin-bottom:10px}.tcard p{margin:0 0 12px;color:#4d5e5a;font-size:15px}
+.tcard label{display:block;font-size:14px;font-weight:600;color:#4d5e5a;margin:10px 0 4px}
+.tin{width:100%;min-height:46px;border-radius:10px;border:2px solid #d5ddda;padding:0 12px;font:600 17px Inter,sans-serif;color:#14201e;background:#fff}
+.tin.cd{font:700 20px Archivo,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.tcard .tchk{display:flex;gap:10px;align-items:center;font-weight:500;color:#14201e;margin:12px 0}
+.tchk input{width:20px;height:20px;accent-color:var(--felt)}
+.tcard .btn{width:100%;margin-top:6px}
+.terr{color:#ffb4a3;font-weight:600;min-height:1.4em;margin:12px 0 0}
+.tcodeb{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:4px 0 18px}
+.tcode{font:800 clamp(34px,6vw,48px)/1 Archivo,sans-serif;letter-spacing:.12em}
+.plist{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.plist li{background:rgba(0,0,0,.22);border-radius:999px;padding:6px 12px;display:flex;align-items:center;gap:8px;font-weight:500}
+.plist li.me{box-shadow:inset 0 0 0 2px var(--acc)}
+.dot{width:9px;height:9px;border-radius:50%;background:#6b7f7a;flex:none}.dot.on{background:#35c27e}
+.plist button{background:none;border:0;color:#ffb4a3;font-size:20px;line-height:1;padding:0;min-width:32px;min-height:32px}
+.tme{background:rgba(0,0,0,.25);border:2px solid var(--acc);border-radius:14px;padding:14px 16px;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:17px;font-weight:600}
+.tme small{display:block;font-weight:400;color:#b9d3cc;font-size:15px}
+.tme.dim{border-color:rgba(255,255,255,.2)}
+.brk{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;touch-action:pan-x pan-y}
+.rd{flex:0 0 210px;display:flex;flex-direction:column}
+@media(max-width:600px){.rd{flex-basis:168px}.brk{gap:10px}.tour{padding-top:40px}}
+.rd h4{font:700 13px Inter,sans-serif;color:#b9d3cc;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.ms{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.mt{background:rgba(0,0,0,.25);border-radius:10px;padding:6px 10px;border:2px solid transparent;font-size:14px}
+.mt.on{border-color:rgba(255,255,255,.35)}.mt.me{border-color:var(--acc)}
+.pr{display:flex;justify-content:space-between;gap:8px;padding:3px 0;color:#cfe2dc}
+.pr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr+.pr{border-top:1px solid rgba(255,255,255,.12)}
+.pr.w{color:#fff;font-weight:700}.pr.l{opacity:.5}
+.pr .x{color:#8fb0a8;font-style:italic}
+.mt small{display:block;color:#9cbfb6;font-size:12px;margin-top:2px}
+.aw{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.aw button{min-height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#eef5f2;font-size:13px;padding:0 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 @media(max-width:380px){.corner .btn.sm{padding:0 10px;font-size:14px}.corner.tl{gap:6px}}
 @media(max-width:900px) and (max-height:620px){
 .table{padding-top:calc(max(8px,env(safe-area-inset-top)) + 52px)}
@@ -331,6 +372,7 @@ body.tut .side{flex-basis:auto;align-self:end}
   <div class="L-hr">
   <h3>8. 12. 2026</h3>
   <ul>
+   <li>Turnir na ispadanje (gumb „Turnir” na naslovnom zaslonu): organizator napravi turnir i pošalje kod ili poveznicu, igrači se prijave imenom, a ždrijeb je nasumičan. Tko izgubi meč, ispada, dok ne ostane jedan pobjednik. Kostur turnira prikazuje se uživo, s rezultatima mečeva u tijeku. Ako broj igrača nije 2, 4, 8, 16…, neki igrači u prvom kolu prolaze bez igre. Organizator može dodijeliti pobjedu u meču koji zapne.</li>
    <li>Na mobitelu cijela igra stane na ekran: ploča se smanji ili poveća prema visini zaslona, pa je gumb „Potvrdi potez” uvijek vidljiv bez skrolanja. Na položenom mobitelu ploča je lijevo, a rezultat i gumbi desno.</li>
    <li>Zumiranje prstima i dvostrukim dodirom isključeno je na mobitelu (dodatni popravak za iPhone Safari).</li>
   </ul>
@@ -357,6 +399,7 @@ body.tut .side{flex-basis:auto;align-self:end}
   <div class="L-en" lang="en">
   <h3>8 Dec 2026</h3>
   <ul>
+   <li>Knockout tournament ("Tournament" button on the title screen): the organiser creates a tournament and shares the code or link, players join by name and the draw is random. Whoever loses a match is out, until one winner is left. The bracket updates live, including the scores of matches in play. If the number of players is not 2, 4, 8, 16…, some players get a free pass through the first round. The organiser can award the win in a match that gets stuck.</li>
    <li>On phones the whole game fits the screen: the board scales to the screen height, so the "Confirm move" button is always visible without scrolling. In landscape the board sits on the left with the score and buttons on the right.</li>
    <li>Pinch and double-tap zoom are disabled on phones (extra fix for iPhone Safari).</li>
   </ul>
@@ -383,13 +426,18 @@ body.tut .side{flex-basis:auto;align-self:end}
  </div></div>
 </div>
 
+<div class="screen" id="tour" role="dialog" aria-label="Turnir / Tournament">
+ <div class="corner tl"><button class="btn gh sm" id="tourback"><span class="L-hr">Glavni izbornik</span><span class="L-en" lang="en">Main menu</span></button></div>
+ <div class="band"><div class="tour" id="tourbody"></div></div>
+</div>
+
 <div class="screen show" id="title" aria-label="Naslijepo">
  <div class="lang" role="group" aria-label="Jezik / Language"><button data-l="hr" aria-pressed="true" aria-label="Hrvatski" title="Hrvatski"><svg viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="10" fill="#ff0000"/><rect y="10" width="60" height="10" fill="#fff"/><rect y="20" width="60" height="10" fill="#171796"/><path d="M24 7h12v9.5a6 6 0 0 1-12 0z" fill="#ff0000" stroke="#171796" stroke-width=".6"/><clipPath id="hrsh"><path d="M24 7h12v9.5a6 6 0 0 1-12 0z"/></clipPath><g clip-path="url(#hrsh)"><rect x="26.4" y="7.0" width="2.4" height="2.4" fill="#fff"/><rect x="31.2" y="7.0" width="2.4" height="2.4" fill="#fff"/><rect x="24.0" y="9.4" width="2.4" height="2.4" fill="#fff"/><rect x="28.8" y="9.4" width="2.4" height="2.4" fill="#fff"/><rect x="33.6" y="9.4" width="2.4" height="2.4" fill="#fff"/><rect x="26.4" y="11.8" width="2.4" height="2.4" fill="#fff"/><rect x="31.2" y="11.8" width="2.4" height="2.4" fill="#fff"/><rect x="24.0" y="14.2" width="2.4" height="2.4" fill="#fff"/><rect x="28.8" y="14.2" width="2.4" height="2.4" fill="#fff"/><rect x="33.6" y="14.2" width="2.4" height="2.4" fill="#fff"/><rect x="26.4" y="16.6" width="2.4" height="2.4" fill="#fff"/><rect x="31.2" y="16.6" width="2.4" height="2.4" fill="#fff"/></g></svg></button><button data-l="en" aria-pressed="false" aria-label="English" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uks"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="ukt"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#uks)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukt)" stroke="#c8102e" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></g></svg></button></div>
  <div class="tw">
   <svg class="tb" viewBox="-3 -3 156 112" role="img" aria-label="Ploča s figurama"><rect x="-3" y="-3" width="156" height="112" rx="3" fill="#3b3b3b"/><rect x="0" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="22" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="44" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="66" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="88" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="110" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="132" y="0" width="20" height="20" fill="#a8a8a8"/><rect x="0" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="22" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="44" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="66" y="22" width="20" height="20" fill="#000"/><rect x="88" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="110" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="132" y="22" width="20" height="20" fill="#a8a8a8"/><rect x="0" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="22" y="44" width="20" height="20" fill="#f8f6ee"/><rect x="44" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="66" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="88" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="110" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="132" y="44" width="20" height="20" fill="#a8a8a8"/><rect x="0" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="22" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="44" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="66" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="88" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="110" y="66" width="20" height="20" fill="#f8f6ee"/><rect x="132" y="66" width="20" height="20" fill="#a8a8a8"/><rect x="0" y="88" width="20" height="20" fill="#000"/><rect x="22" y="88" width="20" height="20" fill="#a8a8a8"/><rect x="44" y="88" width="20" height="20" fill="#a8a8a8"/><rect x="66" y="88" width="20" height="20" fill="#a8a8a8"/><rect x="88" y="88" width="20" height="20" fill="#a8a8a8"/><rect x="110" y="88" width="20" height="20" fill="#a8a8a8"/><rect x="132" y="88" width="20" height="20" fill="#a8a8a8"/><circle cx="54" cy="32" r="7" fill="#f7f5ef" stroke="#111" stroke-width="1.6"/><polygon points="98,3 106,17 90,17" fill="#141414" stroke="#e8e8e8" stroke-width="1.4"/><circle cx="120" cy="76" r="7" fill="#141414" stroke="#e8e8e8" stroke-width="1.6"/><polygon points="32,47 40,61 24,61" fill="#f7f5ef" stroke="#111" stroke-width="1.4"/><circle cx="76" cy="54" r="7" fill="#f7f5ef" stroke="#111" stroke-width="1.6"/><polygon points="142,25 150,39 134,39" fill="#141414" stroke="#e8e8e8" stroke-width="1.4"/></svg>
   <h1 class="tn">Naslijepo</h1>
   <p class="tt"><span class="L-hr">Tajni potezi, istovremeno otkrivanje. Osvoji 18 polja prije protivnika.</span><span class="L-en" lang="en">Secret moves, simultaneous reveal. Win 18 squares before your opponent does.</span></p>
-  <div class="tbtn"><button class="btn big" id="play"><span class="L-hr">Igraj</span><span class="L-en" lang="en">Play</span></button><button class="btn gh" id="titletut"><span class="L-hr">Kako se igra</span><span class="L-en" lang="en">How to play</span></button><button class="btn gh" id="titlerules"><span class="L-hr">Pravila igre</span><span class="L-en" lang="en">Rules</span></button><button class="btn gh" id="titlenews"><span class="L-hr">Novosti</span><span class="L-en" lang="en">What's new</span></button></div>
+  <div class="tbtn"><button class="btn big" id="play"><span class="L-hr">Igraj</span><span class="L-en" lang="en">Play</span></button><button class="btn gh" id="titletour"><span class="L-hr">Turnir</span><span class="L-en" lang="en">Tournament</span></button><button class="btn gh" id="titletut"><span class="L-hr">Kako se igra</span><span class="L-en" lang="en">How to play</span></button><button class="btn gh" id="titlerules"><span class="L-hr">Pravila igre</span><span class="L-en" lang="en">Rules</span></button><button class="btn gh" id="titlenews"><span class="L-hr">Novosti</span><span class="L-en" lang="en">What's new</span></button></div>
  </div>
 </div>
 <div class="ov" id="ov"><div class="card" id="card"></div></div>
@@ -463,6 +511,22 @@ const TX={
   e_kicked:'Partija je otvorena u drugom prozoru.',e_over:'Igra je završena.',e_notjoined:'Protivnik se još nije pridružio.',e_sent:'Potez je već poslan.',e_illegal:'Potez nije dopušten.',
   soundOn:'Uključi zvuk',soundOff:'Isključi zvuk',showLog:'Prikaži poteze',hideLog:'Sakrij poteze',square:'Polje',
   tutK:(i,n)=>`Vodič · ${i} od ${n}`,tutExit:'Izađi iz vodiča',tutGo:'Kreni',tutNext:'Dalje',tutAi:'Igraj protiv računala',
+  whyOrg:'pobjedu je dodijelio organizator turnira',toTour:'Natrag na turnir',
+  tT:'Turnir na ispadanje',tIntro:'Svatko dobije protivnika, tko izgubi meč ispada, a pobjednik ide dalje dok ne ostane jedan. Svaki meč je jedna partija s nasumičnim bojama. Neriješenog nema: kod izjednačenja odlučuje završni dvoboj.',
+  tNew:'Napravi turnir',tNewX:'Dobit ćeš kod koji šalješ igračima. Ti pokrećeš turnir kad se svi prijave.',tName:'Tvoje ime',tPlay:'I ja igram',tCreate:'Napravi turnir',
+  tJoinH:'Prijavi se na turnir',tJoinX:'Upiši kod koji si dobio od organizatora.',tCode:'Kod turnira',tJoin:'Prijavi se',tConn:'Spajam se…',
+  tLobby:c=>`Turnir ${c}`,tLobbyX:'Pošalji kod ili poveznicu igračima. Kad se svi prijave, organizator pokreće turnir. Ždrijeb je nasumičan; ako broj igrača nije 2, 4, 8, 16…, neki igrači u prvom kolu prolaze dalje bez igre.',
+  tPlayers:n=>`Prijavljeni igrači (${n})`,tYou:'ti',tOrgMark:'organizator',tStart:'Pokreni turnir',tNeed2:'Za turnir trebaju barem dva igrača.',tWaitOrg:'Čekamo da organizator pokrene turnir.',
+  tCancel:'Otkaži turnir',tLeave:'Odjavi se',tKick:n=>`Ukloni igrača ${n}`,tCopy:'Kopiraj poveznicu',
+  tRound:(r,R)=>R-r===1?'Finale':R-r===2?'Polufinale':R-r===3?'Četvrtfinale':`${r+1}. kolo`,
+  tBye:'slobodan prolaz',tTBD:'čeka pobjednika',tResign:'predaja',tByOrg:'dodijelio organizator',tLive:'igra se',
+  tReady:(rn,o)=>`${rn}: tvoj meč protiv igrača ${o} je spreman.`,tReadyX:'Boje se izvlače nasumično.',tGo:'Igraj meč',
+  tNext:rn=>`Prošao si dalje. Sljedeće: ${rn}.`,tNextX:'Čekaš da se odluči meč tvog sljedećeg protivnika.',
+  tOut:rn=>`Ispao si (${rn}).`,tOutX:'Možeš pratiti ostatak turnira ovdje.',tOrgRun:'Ti si organizator.',tOrgRunX:'Ako neki meč zapne (npr. igrač se ne pojavi), dodijeli pobjedu ispod tog meča.',
+  tWin:'Pobijedio si na turniru!',tChamp:n=>`Pobjednik turnira: ${n}`,tAward:'Dodijeli pobjedu',tAwardTo:n=>`Pobjeda: ${n}`,tClose:'Završi i zatvori turnir',
+  tMatchT:'Tvoj meč je spreman',tLater:'Kasnije',
+  e_noname:'Upiši ime.',e_started:'Turnir je već počeo, prijave su zatvorene.',e_tfull:'Turnir je pun.',e_tnogame:c=>`Turnir s kodom ${c} ne postoji.`,e_tgone:'Taj turnir više ne postoji.',
+  e_tkicked:'Organizator te uklonio s turnira.',e_tcancel:'Organizator je otkazao turnir.',e_tfew:'Za turnir trebaju barem dva igrača.',tCode5:'Upiši kod od 5 slova.',
  },
  en:{
   W:'White',B:'Black',w:'white',b:'black',wGen:'white',bGen:'black',c:'circle',t:'triangle',
@@ -508,6 +572,22 @@ const TX={
   e_kicked:'The game was opened in another window.',e_over:'The game is over.',e_notjoined:'Your opponent has not joined yet.',e_sent:'Move already sent.',e_illegal:'That move is not allowed.',
   soundOn:'Turn sound on',soundOff:'Turn sound off',showLog:'Show moves',hideLog:'Hide moves',square:'Square',
   tutK:(i,n)=>`Tutorial · ${i} of ${n}`,tutExit:'Exit tutorial',tutGo:"Let's go",tutNext:'Next',tutAi:'Play vs computer',
+  whyOrg:'the tournament organiser awarded the win',toTour:'Back to tournament',
+  tT:'Knockout tournament',tIntro:'Everyone gets an opponent, whoever loses a match is out, and the winner moves on until only one is left. Each match is a single game with random colours. There are no draws: a tie is settled by the final duel.',
+  tNew:'Create a tournament',tNewX:'You get a code to send to the players. You start the tournament once everyone has joined.',tName:'Your name',tPlay:'I play too',tCreate:'Create tournament',
+  tJoinH:'Join a tournament',tJoinX:'Enter the code you got from the organiser.',tCode:'Tournament code',tJoin:'Join',tConn:'Connecting…',
+  tLobby:c=>`Tournament ${c}`,tLobbyX:'Send the code or the link to the players. Once everyone has joined, the organiser starts the tournament. The draw is random; if the number of players is not 2, 4, 8, 16…, some players get a free pass through the first round.',
+  tPlayers:n=>`Players joined (${n})`,tYou:'you',tOrgMark:'organiser',tStart:'Start tournament',tNeed2:'A tournament needs at least two players.',tWaitOrg:'Waiting for the organiser to start the tournament.',
+  tCancel:'Cancel tournament',tLeave:'Leave',tKick:n=>`Remove player ${n}`,tCopy:'Copy link',
+  tRound:(r,R)=>R-r===1?'Final':R-r===2?'Semi-finals':R-r===3?'Quarter-finals':`Round ${r+1}`,
+  tBye:'free pass',tTBD:'waiting for winner',tResign:'resigned',tByOrg:'awarded by organiser',tLive:'in play',
+  tReady:(rn,o)=>`${rn}: your match against ${o} is ready.`,tReadyX:'Colours are drawn at random.',tGo:'Play match',
+  tNext:rn=>`You are through. Next: ${rn}.`,tNextX:'Waiting for the match that decides your next opponent.',
+  tOut:rn=>`You are out (${rn}).`,tOutX:'You can follow the rest of the tournament here.',tOrgRun:'You are the organiser.',tOrgRunX:'If a match gets stuck (e.g. a player does not show up), award the win under that match.',
+  tWin:'You won the tournament!',tChamp:n=>`Tournament winner: ${n}`,tAward:'Award win',tAwardTo:n=>`Win: ${n}`,tClose:'Finish and close tournament',
+  tMatchT:'Your match is ready',tLater:'Later',
+  e_noname:'Enter your name.',e_started:'The tournament has already started, joining is closed.',e_tfull:'The tournament is full.',e_tnogame:c=>`There is no tournament with code ${c}.`,e_tgone:'That tournament no longer exists.',
+  e_tkicked:'The organiser removed you from the tournament.',e_tcancel:'The organiser cancelled the tournament.',e_tfew:'A tournament needs at least two players.',tCode5:'Enter the 5-letter code.',
  }
 };
 const T=(k,...a)=>{const v=TX[lang][k]??TX.hr[k];return typeof v==='function'?v(...a):v};
@@ -517,7 +597,8 @@ const errText=m=>m.code?T('e_'+m.code,m.arg):m.msg;
 const fmt=p=>K.filter(k=>p[k]!=null).map(k=>SYM[sh(k)]+lab(p[k])).join(' ');
 const logText=e=>T('logLine',e.s,fmt(e.W),fmt(e.B),[...(e.x?[T('logExS')]:[]),...e.h.map(x=>x.x?T('logEx',lab(x.i),nameL(x.win)):T('logHit',lab(x.i),T(sh(x.kw)),T(sh(x.kb)),nameL(x.win))),...(e.rm||[]).map(r=>T('logRm',nameL(r.c),T(sh(r.k)),lab(r.i)))]);
 const lastText=()=>{if(!S.lastH)return '';const a=S.lastH.map(x=>x.x?T('lastEx',lab(x.i),nameL(x.win)):T('lastHit',lab(x.i),T(x.win==='W'?'wGen':'bGen')));if(!a.length)a.push(T('noHit'));if(S.lastRm&&S.lastRm.length)a.push(T('lastRm',S.lastRm.length));return a.join(' ')};
-const whyText=w=>w.k==='reach'?T('whyReach'):w.k==='resign'?T('whyResign',nameL(w.c)):w.k==='nocol'?T('whyNoCol'):w.k==='duel'?T('whyDuel',w.hit):T('whyNoMove');
+const whyText=w=>w.k==='reach'?T('whyReach'):w.k==='resign'?T('whyResign',nameL(w.c)):w.k==='nocol'?T('whyNoCol'):w.k==='duel'?T('whyDuel',w.hit):w.k==='org'?T('whyOrg'):T('whyNoMove');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const GH='<button class="btn gh" style="color:#14201e;border-color:#ccd"';
 
 let S=null, cfg={mode:'ai',color:'R',lvl:'hard'};
@@ -784,7 +865,7 @@ function render(){
   tr.innerHTML=un.length?`<span>${T('place')}</span>`+un.map(k=>`<button data-k="${k}" class="${S.sel===k?'sel':''}" aria-label="${T(sh(k))}">${svg(S.mover,k)}</button>`).join(''):`<span>${T('allPlaced')}</span>`;
  }else tr.innerHTML='';
  // rezultat
- const nm=c=>(c===S.human?T('you'):S.mode==='ai'?T('cpu'):T('opp'))+` · ${nameL(c)}`;
+ const nm=c=>(c===S.human?T('you'):S.mode==='ai'?T('cpu'):S.names&&S.names[c]?esc(S.names[c]):T('opp'))+` · ${nameL(c)}`;
  const fin=S.phase==='over';
  $('score').innerHTML=['W','B'].map(c=>`<div class="pl ${c}"><div class="nm"><i></i>${nm(c)}</div><div class="pt">${S.score[c]}${fin&&S.over.why.k==='duel'&&S.over.win===c?' <small>(+1)</small>':''}</div><div class="nd">${fin?'&nbsp;':T('toWin',Math.max(0,GOAL-S.score[c]))}</div></div>`).join('')+`<div class="fr">${T('grayLeft')} <b>${free()}</b>${!fin&&S.step>0&&S.exin!=null&&S.exin<99?`<br>${T('exIn',S.exin)}`:''}</div>`;
  // status
@@ -834,7 +915,7 @@ function setup(){
  ov(`<h2>${T('newGame')}</h2><div class="opt">${mode}</div>${inNet?`<p>${T('leaveAi')}</p>`:''}
 <div class="opt"><h3>${T('color')}</h3>${seg('color',[['R',T('rand')],['W',T('W')],['B',T('B')]])}</div>
  <div class="opt"><h3>${T('lvl')}</h3>${seg('lvl',[['easy',T('easy')],['hard',T('hard')]])}</div>
- <div class="acts"><button class="btn" data-a="start">${T('start')}</button>${back}</div>`);
+ <div class="acts"><button class="btn" data-a="start">${T('start')}</button>${back}</div>${TOUR&&TOUR.v?`<div class="acts" style="margin-top:10px">${GH} data-a="tour">${T('toTour')}</button></div>`:''}`);
 }
 function resignAsk(){
  const sc=`${S.score.W} : ${S.score.B}`;
@@ -846,7 +927,7 @@ function logBtn(){const b=$('showlog'),open=!$('logbox').hidden;b.textContent=op
 function setLang(l){lang=l;store.set('naslijepo-lang',l);document.documentElement.lang=l;
  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
  $('jcode')?.setAttribute('placeholder',T('codePh'));
- muteLabel();logBtn();render();if(TUT)tutShow()}
+ muteLabel();logBtn();render();if(TUT)tutShow();typeof tourRender==='function'&&TOUR!==undefined&&tourRender()}
 
 // ---- događaji ----
 $('sqs').addEventListener('click',e=>{const b=e.target.closest('.sq');if(b)clickSq(+b.dataset.i)});
@@ -877,9 +958,11 @@ $('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  else if(a==='leave'){netLeave();cfg.mode='ai';setup()}
  else if(a==='copy'){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.v).then(()=>{b.textContent=T('copied')}).catch(()=>{})}
  else if(a==='resign'){end(opp(S.human),{k:'resign',c:S.human})}
+ else if(a==='tour'){if(S&&S.tour&&S.over)netLeave();closeOv();tourShow()}
+ else if(a==='tplay'){closeOv();tourPlay()}
 });
 $('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='jcode'){e.preventDefault();$('card').querySelector('[data-a=join]').click()}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('ov').classList.contains('show')&&(valid()||pickReady()))confirm()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('ov').classList.contains('show')&&!$('tour').classList.contains('show')&&(valid()||pickReady()))confirm()});
 
 // ---- vodič ----
 const Q=l=>(NR-+l[1])*NC+COLS.indexOf(l[0]);
@@ -980,7 +1063,7 @@ function netLeave(){if(!NET)return;const me=NET;NET=null;clearInterval(me.ping);
 function netLink(){return location.origin+location.pathname+'?p='+NET.code}
 function netLobby(){ov(`<h2>${T('lobbyT')}</h2><p>${T('lobbyX')}</p>
  <div class="code">${NET.code}</div><div class="acts"><button class="btn" data-a="copy" data-v="${netLink()}">${T('copyLink')}</button>${GH} data-a="leave">${T('cancel')}</button></div>`)}
-function netEndBtns(){return `<div class="acts"><button class="btn" data-a="rematch">${T('rematch')}</button>${GH} data-a="menu">${T('menu')}</button></div>`}
+function netEndBtns(){if(S&&S.tour)return `<div class="acts"><button class="btn" data-a="tour">${T('toTour')}</button>${GH} data-a="menu">${T('menu')}</button></div>`;return `<div class="acts"><button class="btn" data-a="rematch">${T('rematch')}</button>${GH} data-a="menu">${T('menu')}</button></div>`}
 function netMsg(m){
  if(m.t==='joined'){Object.assign(NET,{code:m.code,token:m.token,color:m.color});ss.set(SAVE,JSON.stringify({code:m.code,token:m.token}));history.replaceState(null,'',location.pathname);$('title').classList.remove('show')}
  else if(m.t==='error'){const x=errText(m);if($('neterr')||!S||S.mode!=='net')netErr(x);else{S.note=x;render()}
@@ -998,7 +1081,7 @@ function netState(g){
  const keepPick=old&&!newGame&&old.step===g.step&&old.phase==='pick'&&phase==='pick';
  const F={mode:'net',human:g.color,mover:g.color,step:g.step,pos:g.pos,can:g.can,score:g.score,over:g.over,log:g.log,pend:{},
   hits:old&&old.step===g.step?old.hits:g.hits,lastH:g.step?g.last:null,lastRm:g.step&&g.log[0]?g.log[0].rm||[]:[],note:old&&old.step===g.step?old.note:'',mine:g.mine,oppSent:g.opp_sent,rematch:g.rematch,phase,
-  gph:g.phase,ex:g.ex||[],exin:g.exin,duel:g.duel,needs:g.needs,dsel:old&&!newGame?old.dsel:null};
+  gph:g.phase,ex:g.ex||[],exin:g.exin,duel:g.duel,needs:g.needs,tour:g.tour,names:g.names||{},dsel:old&&!newGame?old.dsel:null};
  if(keep){F.plan=old.plan;F.sel=old.sel}
  if(keepPick)F.picks=old.picks;
  // isti objekt S dok traje partija (end() provjerava da se S nije promijenio)
@@ -1016,6 +1099,125 @@ function netState(g){
  if(g.phase.startsWith('duel')&&phase!=='over'&&(!was||was.phase!==phase||!$('ov').classList.contains('show')))duelCard();
 }
 
+// ---- turnir na ispadanje ----
+let TOUR=null; // {ws, code, token, conn, v, award, first}
+const TSAVE='naslijepo-tour';
+const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const tf={name:store.get('naslijepo-name')||'',play:true,code:'',err:''};
+const tShown=()=>$('tour').classList.contains('show');
+function tourShow(){$('title').classList.remove('show');$('tour').classList.add('show');tourRender();$('tourback').focus()}
+function tourHide(){$('tour').classList.remove('show')}
+function tourSend(o){if(TOUR&&TOUR.ws&&TOUR.ws.readyState===1)TOUR.ws.send(JSON.stringify(o))}
+function tourStart(first){
+ if(!/^https?:$/.test(location.protocol)){tf.err=T('netOnly');tourRender();return}
+ tourForget();TOUR={first,conn:false};tf.err='';tourOpen();tourRender();
+}
+function tourOpen(){
+ const me=TOUR;let ws;
+ try{ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/tws')}catch(e){TOUR=null;tf.err=T('noConnect');tourRender();return}
+ me.ws=ws;
+ ws.onopen=()=>{me.conn=true;ws.send(JSON.stringify(me.token?{t:'trejoin',code:me.code,token:me.token}:me.first));
+  clearInterval(me.ping);me.ping=setInterval(()=>ws.readyState===1&&ws.send('{"t":"ping"}'),25000)};
+ ws.onmessage=e=>{if(TOUR===me)tourMsg(JSON.parse(e.data))};
+ ws.onerror=()=>{if(TOUR===me&&!me.token){TOUR=null;tf.err=T('noConnect');tourRender()}};
+ ws.onclose=()=>{clearInterval(me.ping);if(TOUR!==me)return;me.conn=false;
+  if(me.token){tourRender();setTimeout(()=>TOUR===me&&tourOpen(),2000)}else{TOUR=null;tourRender()}};
+}
+function tourForget(){if(!TOUR)return;const me=TOUR;TOUR=null;clearInterval(me.ping);lsDel(TSAVE);try{me.ws.close()}catch(e){}}
+function tourMine(v){return v&&v.mine&&v.mine.g?v.mine:null}
+function tourMsg(m){
+ if(m.t==='tjoined'){Object.assign(TOUR,{code:m.code,token:m.token});store.set(TSAVE,JSON.stringify({code:m.code,token:m.token}))}
+ else if(m.t==='tstate'){const old=tourMine(TOUR.v),nw=tourMine(m.v);TOUR.v=m.v;
+  if(nw&&(!old||old.g!==nw.g)){sfx('join');
+   const inGame=S&&S.mode==='net'&&S.phase!=='over'&&NET;
+   if(!tShown()&&!inGame&&!TUT)tourReadyCard()}
+  tourRender()}
+ else if(m.t==='error'){tf.err=errText(m);if(!TOUR.token)tourForget();tourRender()}
+ else if(m.t==='tgone'){tf.err=errText(m);tourForget();tourRender();if(!tShown())tourShow()}
+}
+function tourReadyCard(){const v=TOUR.v,mm=v.mine,m=v.rounds[mm.r][mm.i],o=m.a===v.me?m.b:m.a;
+ ov(`<h2>${T('tMatchT')}</h2><p>${T('tReady',T('tRound',mm.r,v.rounds.length),esc(tName(v,o)))}</p><div class="acts"><button class="btn" data-a="tplay">${T('tGo')}</button>${GH} data-a="tour">${T('toTour')}</button></div>`)}
+function tourPlay(){const mm=tourMine(TOUR&&TOUR.v);if(!mm)return;
+ tourHide();$('title').classList.remove('show');closeOv();TUT&&tutExit();
+ if(NET&&NET.code===mm.g)return;
+ netLeave();document.querySelectorAll('.pc').forEach(e=>e.remove());
+ NET={conn:false,oppOn:false,code:mm.g,token:mm.tok};netOpen();
+}
+const tName=(v,id)=>{const p=v.players.find(x=>x.id===id);return p?p.name:'?'};
+function tourForms(){
+ const busy=TOUR&&!TOUR.v;
+ return `<h2>${T('tT')}</h2><p class="sub">${T('tIntro')}</p>
+ <div class="tforms">
+  <div class="tcard"><h3>${T('tNew')}</h3><p>${T('tNewX')}</p>
+   <label for="tname1">${T('tName')}</label><input class="tin" id="tname1" maxlength="20" autocomplete="nickname" value="${esc(tf.name)}">
+   <label class="tchk"><input type="checkbox" id="tplay" ${tf.play?'checked':''}> ${T('tPlay')}</label>
+   <button class="btn" data-t="create" ${busy?'disabled':''}>${T('tCreate')}</button></div>
+  <div class="tcard"><h3>${T('tJoinH')}</h3><p>${T('tJoinX')}</p>
+   <label for="tcode">${T('tCode')}</label><input class="tin cd" id="tcode" maxlength="5" autocomplete="off" value="${esc(tf.code)}">
+   <label for="tname2">${T('tName')}</label><input class="tin" id="tname2" maxlength="20" autocomplete="nickname" value="${esc(tf.name)}">
+   <button class="btn" data-t="join" ${busy?'disabled':''}>${T('tJoin')}</button></div>
+ </div>
+ <p class="terr" role="alert">${busy?T('tConn'):esc(tf.err)}</p>`}
+function tourLobby(v){
+ const link=location.origin+location.pathname+'?t='+v.code;
+ const pl=v.players.map(p=>`<li class="${p.id===v.me?'me':''}"><i class="dot${p.on?' on':''}"></i>${esc(p.name)}${p.id===v.me?` <small>(${T('tYou')})</small>`:''}${v.org&&p.id!==v.me?`<button data-t="kick" data-v="${p.id}" aria-label="${esc(T('tKick',p.name))}" title="${esc(T('tKick',p.name))}">×</button>`:''}</li>`).join('');
+ return `<h2>${T('tLobby',v.code)}</h2><p class="sub">${T('tLobbyX')}</p>
+ <div class="tcodeb"><div class="tcode">${v.code}</div><button class="btn" data-t="copy" data-v="${esc(link)}">${T('tCopy')}</button></div>
+ <h3 style="margin:0 0 10px">${T('tPlayers',v.players.length)}</h3><ul class="plist">${pl}</ul>
+ ${v.org?`<div class="tacts"><button class="btn big" data-t="start" ${v.players.length<2?'disabled':''}>${T('tStart')}</button>${GH.replace('style="color:#14201e;border-color:#ccd"','')} data-t="leave">${T('tCancel')}</button></div>${v.players.length<2?`<p class="sub" style="margin-top:10px">${T('tNeed2')}</p>`:''}`
+  :`<p class="sub"><b>${T('tWaitOrg')}</b></p><div class="tacts">${GH.replace('style="color:#14201e;border-color:#ccd"','')} data-t="leave">${T('tLeave')}</button></div>`}`}
+function tourMe(v){
+ const R=v.rounds.length,rn=r=>T('tRound',r,R);
+ if(v.state==='done'){return v.winner===v.me?`<div class="tme"><div>${T('tWin')}</div></div>`:`<div class="tme dim"><div>${T('tChamp',esc(tName(v,v.winner)))}</div></div>`}
+ if(v.me==null)return `<div class="tme dim"><div>${T('tOrgRun')}<small>${T('tOrgRunX')}</small></div></div>`;
+ const mm=v.mine;
+ if(mm&&mm.g){const m=v.rounds[mm.r][mm.i],o=m.a===v.me?m.b:m.a;
+  return `<div class="tme"><div>${T('tReady',rn(mm.r),esc(tName(v,o)))}<small>${T('tReadyX')}</small></div><button class="btn" data-t="play">${T('tGo')}</button></div>`}
+ if(mm)return `<div class="tme dim"><div>${T('tNext',rn(mm.r))}<small>${T('tNextX')}</small></div></div>`;
+ let lr=0;v.rounds.forEach((rd,r)=>rd.forEach(m=>{if(m.w!=null&&m.w!==v.me&&(m.a===v.me||m.b===v.me))lr=r}));
+ return `<div class="tme dim"><div>${T('tOut',rn(lr))}<small>${T('tOutX')}</small></div></div>`}
+function tourBracket(v){
+ const R=v.rounds.length;
+ return `<div class="brk">${v.rounds.map((rd,r)=>`<div class="rd"><h4>${T('tRound',r,R)}</h4><div class="ms">${rd.map((m,i)=>{
+  const row=(id,j)=>{const sc=m.sc?`<b>${m.sc[j]}</b>`:'';
+   if(id==null)return `<div class="pr"><span class="x">${m.how==='bye'&&j===1?T('tBye'):T('tTBD')}</span></div>`;
+   const cls=m.w==null?'':m.w===id?' w':' l';return `<div class="pr${cls}"><span>${esc(tName(v,id))}${id===v.me?` (${T('tYou')})`:''}</span>${m.how==='bye'?'':sc}</div>`};
+  const note=m.on?T('tLive'):m.how==='resign'?T('tResign'):m.how==='org'?T('tByOrg'):'';
+  const key=r+'-'+i,aw=v.org&&m.on?(TOUR.award===key?`<div class="aw">${[m.a,m.b].map(id=>`<button data-t="award" data-r="${r}" data-i="${i}" data-v="${id}">${esc(T('tAwardTo',tName(v,id)))}</button>`).join('')}</div>`:`<div class="aw"><button data-t="awardq" data-v="${key}">${T('tAward')}</button></div>`):'';
+  return `<div class="mt${m.on?' on':''}${v.me!=null&&(m.a===v.me||m.b===v.me)&&m.w==null&&m.on?' me':''}">${row(m.a,0)}${row(m.b,1)}${note?`<small>${note}</small>`:''}${aw}</div>`}).join('')}</div></div>`).join('')}</div>`}
+function tourRender(){
+ if(!tShown())return;
+ const v=TOUR&&TOUR.v,b=$('tourbody'),ae=document.activeElement,fid=ae&&ae.id&&b.contains(ae)?ae.id:null;
+ if(fid==='tname1'||fid==='tname2'||fid==='tcode')return; // ne smetaj dok netko tipka
+ let h;
+ if(!v)h=tourForms();
+ else if(v.state==='lobby')h=tourLobby(v);
+ else h=`<h2>${T('tLobby',v.code)}</h2>${tourMe(v)}${tourBracket(v)}${!TOUR.conn?`<p class="terr">${T('offConn').trim()}</p>`:''}${v.state==='done'?`<div class="tacts"><button class="btn" data-t="close">${T('tClose')}</button></div>`:''}`;
+ b.innerHTML=h;
+ // na mobitelu pomakni kostur do kola u kojem igraš
+ const mm=tourMine(v),key=mm?mm.g:null;
+ if(key&&TOUR.scrolled!==key){TOUR.scrolled=key;const el=b.querySelector('.mt.me'),bk=b.querySelector('.brk');if(el&&bk)bk.scrollLeft=Math.max(0,el.closest('.rd').offsetLeft-bk.offsetLeft-8)}
+}
+function tReadForm(){const n1=$('tname1'),n2=$('tname2'),c=$('tcode'),p=$('tplay');
+ if(c)tf.code=c.value.trim().toUpperCase();if(p)tf.play=p.checked;}
+$('tourbody').addEventListener('input',e=>{const id=e.target.id;if(id==='tname1'||id==='tname2'){tf.name=e.target.value;const o=$(id==='tname1'?'tname2':'tname1');if(o)o.value=tf.name}else if(id==='tcode')tf.code=e.target.value.trim().toUpperCase();else if(id==='tplay')tf.play=e.target.checked});
+$('tourbody').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id;if(id==='tname1')$('tourbody').querySelector('[data-t=create]').click();else if(id==='tname2'||id==='tcode')$('tourbody').querySelector('[data-t=join]').click()});
+$('tourbody').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;const t=b.dataset.t;tReadForm();
+ const nm=tf.name.trim();
+ if(t==='create'){if(tf.play&&!nm){tf.err=T('e_noname');document.activeElement.blur();tourRender();return}store.set('naslijepo-name',nm);document.activeElement.blur();tourStart({t:'tcreate',name:nm,play:tf.play})}
+ else if(t==='join'){if(tf.code.length!==5){tf.err=T('tCode5');document.activeElement.blur();tourRender();return}if(!nm){tf.err=T('e_noname');document.activeElement.blur();tourRender();return}store.set('naslijepo-name',nm);document.activeElement.blur();tourStart({t:'tjoin',code:tf.code,name:nm})}
+ else if(t==='copy'){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.v).then(()=>{b.textContent=T('copied')}).catch(()=>{})}
+ else if(t==='start')tourSend({t:'tstart'});
+ else if(t==='kick')tourSend({t:'tkick',id:+b.dataset.v});
+ else if(t==='leave'){tourSend({t:'tleave'});tourForget();tf.err='';tourRender()}
+ else if(t==='play')tourPlay();
+ else if(t==='awardq'){TOUR.award=b.dataset.v;tourRender()}
+ else if(t==='award'){TOUR.award=null;tourSend({t:'taward',r:+b.dataset.r,i:+b.dataset.i,w:+b.dataset.v})}
+ else if(t==='close'){tourForget();tf.err='';tourRender()}
+});
+$('tourback').addEventListener('click',()=>{tourHide();if(S&&S.mode==='net'&&NET&&S.phase!=='over')return;$('title').classList.add('show');$('play').focus()});
+$('titletour').addEventListener('click',()=>{tf.err='';tourShow()});
+
 start();
 setLang(lang);
 $('play').addEventListener('click',()=>{$('title').classList.remove('show');setup()});
@@ -1029,7 +1231,10 @@ $('closenews').addEventListener('click',()=>{$('news').classList.remove('show');
 $('play').focus();
 {const q=new URLSearchParams(location.search).get('p'),sv=JSON.parse(ss.get(SAVE)||'null');
  if(sv&&/^https?:$/.test(location.protocol)&&(!q||q.toUpperCase()===sv.code)){NET={conn:false,oppOn:false,code:sv.code,token:sv.token};netOpen()}
- else if(q){$('title').classList.remove('show');cfg.mode='net';setup();netStart({t:'join',code:q.toUpperCase()})}}
+ else if(q){$('title').classList.remove('show');cfg.mode='net';setup();netStart({t:'join',code:q.toUpperCase()})}
+ const tq=(new URLSearchParams(location.search).get('t')||'').toUpperCase(),ts=JSON.parse(store.get(TSAVE)||'null');
+ if(ts&&/^https?:$/.test(location.protocol)){TOUR={conn:false,code:ts.code,token:ts.token};tourOpen()}
+ if(tq){history.replaceState(null,'',location.pathname);if(!ts||ts.code!==tq){tf.code=tq;if(ts)tourForget()}tourShow()}}
 window.__game={get S(){return S},get NET(){return NET},allowed,combos,randCombo,outcome,aiMove,clickSq,confirm,cfg,start,setLang,minRemoved,removedN,regions,duelConfirm,resolve,applyPicks,fresh,set S(v){S=v}};
 }
 </script>
