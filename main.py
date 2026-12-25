@@ -7,9 +7,11 @@ import json
 import random
 import string
 import time
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, Query, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 
 from game import Game, opp
@@ -35,6 +37,35 @@ async def index():
 @app.get("/healthz")
 async def health():
     return {"ok": True, "games": len(games), "tours": len(tours)}
+
+
+# ---- brojač posjeta ----
+ZAGREB = ZoneInfo("Europe/Zagreb")
+ACTIVE = 75  # otvorena stranica se javlja svakih 30 s
+VISIT_GAP = 30 * 60  # povratak nakon 30 min stanke je novi posjet
+MAX_VISITORS = 20000
+visitors: dict[str, float] = {}  # nasumični id preglednika -> zadnje javljanje
+# shortcut: brojevi su u memoriji i kreću od nule kad se server ponovno pokrene, za trajne treba baza
+visits = {"day": None, "n": 0}
+
+
+def count_visit(vid, now):
+    day = datetime.fromtimestamp(now, ZAGREB).date()
+    if visits["day"] != day:
+        visits.update(day=day, n=0)
+    for v in [v for v, t in visitors.items() if now - t > VISIT_GAP]:
+        del visitors[v]
+    if vid in visitors or len(visitors) < MAX_VISITORS:
+        if vid not in visitors:
+            visits["n"] += 1
+        visitors[vid] = now
+    return {"active": sum(now - t <= ACTIVE for t in visitors.values()), "today": visits["n"]}
+
+
+# broji samo stranica (JavaScript), pa UptimeRobot koji otvara "/" ne ulazi u posjete
+@app.post("/visit")
+async def visit(id: str = Query(min_length=8, max_length=40)):
+    return count_visit(id, time.time())
 
 
 def new_code():
