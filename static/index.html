@@ -370,6 +370,10 @@ body.tut .side{flex-basis:auto;align-self:end}
  <div class="band"><div class="rules">
   <div class="rh"><h2><span class="L-hr">Novosti</span><span class="L-en" lang="en">What's new</span></h2><div class="acts"><button class="btn" id="closenews"><span class="L-hr">Natrag</span><span class="L-en" lang="en">Back</span></button></div></div>
   <div class="L-hr">
+  <h3>25. 12. 2026</h3>
+  <ul>
+   <li>Sretan Božić! Figure nose božićne kapice.</li>
+  </ul>
   <h3>8. 12. 2026</h3>
   <ul>
    <li>Turnir na ispadanje (gumb „Turnir” na naslovnom zaslonu): organizator napravi turnir i pošalje kod ili poveznicu, igrači se prijave imenom, a ždrijeb je nasumičan. Tko izgubi meč, ispada, dok ne ostane jedan pobjednik. Kostur turnira prikazuje se uživo, s rezultatima mečeva u tijeku. Ako broj igrača nije 2, 4, 8, 16…, neki igrači u prvom kolu prolaze bez igre. Organizator može dodijeliti pobjedu u meču koji zapne.</li>
@@ -397,6 +401,10 @@ body.tut .side{flex-basis:auto;align-self:end}
   </ul>
   </div>
   <div class="L-en" lang="en">
+  <h3>25 Dec 2026</h3>
+  <ul>
+   <li>Merry Christmas! The pieces are wearing Santa hats.</li>
+  </ul>
   <h3>8 Dec 2026</h3>
   <ul>
    <li>Knockout tournament ("Tournament" button on the title screen): the organiser creates a tournament and shares the code or link, players join by name and the draw is random. Whoever loses a match is out, until one winner is left. The bracket updates live, including the scores of matches in play. If the number of players is not 2, 4, 8, 16…, some players get a free pass through the first round. The organiser can award the win in a match that gets stuck.</li>
@@ -460,8 +468,12 @@ const nb=i=>{const r=Math.floor(i/NC),c=i%NC,o=[];for(let dr=-1;dr<=1;dr++)for(l
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const empty=()=>({c1:null,c2:null,t1:null,t2:null});
+// božićna kapica: ishodište je sredina krznenog ruba
+const hat=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})" stroke-width="3" stroke-linejoin="round"><path d="M-27-4C-22-30-4-42 14-38C28-35 36-22 37-8C30-18 24-20 20-19C25-14 27-9 27-4Z" fill="#cf2030" stroke="#6d0c16"/><rect x="-31" y="-9" width="62" height="15" rx="7.5" fill="#fff" stroke="#333"/><circle cx="37" cy="-4" r="8" fill="#fff" stroke="#333"/></g>`;
 const svg=(col,k)=>{const f=col==='W'?'#f7f5ef':'#141414',st=col==='W'?'#111':'#e8e8e8';
- return `<svg viewBox="0 0 100 100">${sh(k)==='c'?`<circle cx="50" cy="50" r="42" fill="${f}" stroke="${st}" stroke-width="6"/>`:`<polygon points="50,6 95,88 5,88" fill="${f}" stroke="${st}" stroke-width="6" stroke-linejoin="round"/>`}</svg>`};
+ return `<svg viewBox="0 0 100 100">${sh(k)==='c'?`<circle cx="50" cy="50" r="42" fill="${f}" stroke="${st}" stroke-width="6"/>`+hat(50,14,1):`<polygon points="50,6 95,88 5,88" fill="${f}" stroke="${st}" stroke-width="6" stroke-linejoin="round"/>`+hat(50,20,.75)}</svg>`};
+// figure na naslovnoj slici
+document.querySelector('.tb').insertAdjacentHTML('beforeend',[[54,26],[120,70],[76,48]].map(([x,y])=>hat(x,y,.167)).join('')+[[98,5.5],[32,49.5],[142,27.5]].map(([x,y])=>hat(x,y,.13)).join(''));
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 
 // ---- jezik / language ----
