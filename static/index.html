@@ -106,6 +106,7 @@ html[lang=hr] .L-en,html[lang=en] .L-hr{display:none!important}
 .tb{width:min(78vw,420px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
 .tn{font-size:clamp(44px,9vw,96px);font-weight:800;letter-spacing:-.02em}
 .tt{margin:0;color:#b9d3cc;font-size:17px}
+.visits{margin:0;min-height:1.5em;color:#b9d3cc;font-size:14px;font-variant-numeric:tabular-nums}
 .tbtn{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
 .btn.big{min-height:56px;padding:0 44px;font-size:19px}
 .log{max-height:230px;overflow:auto;border-top:1px solid rgba(255,255,255,.14);padding-top:10px;font-size:14px;color:#cfe2dc}
@@ -400,6 +401,7 @@ if(!XMAS)document.getElementById('xmas').remove();
   <div class="L-hr">
   <h3>25. 12. 2026</h3>
   <ul>
+   <li>Na naslovnom zaslonu piše koliko je igrača trenutno aktivno i koliko je danas bilo posjeta.</li>
    <li>Sretan Božić! Figure nose božićne kapice, a igra ima snijeg, lampice i božićne boje.</li>
   </ul>
   <h3>8. 12. 2026</h3>
@@ -431,6 +433,7 @@ if(!XMAS)document.getElementById('xmas').remove();
   <div class="L-en" lang="en">
   <h3>25 Dec 2026</h3>
   <ul>
+   <li>The title screen shows how many players are active now and how many visits there were today.</li>
    <li>Merry Christmas! The pieces are wearing Santa hats, and the game has snow, lights and Christmas colours.</li>
   </ul>
   <h3>8 Dec 2026</h3>
@@ -475,6 +478,7 @@ if(!XMAS)document.getElementById('xmas').remove();
   <h1 class="tn">Naslijepo</h1>
   <p class="tt"><span class="L-hr">Tajni potezi, istovremeno otkrivanje. Osvoji 18 polja prije protivnika.</span><span class="L-en" lang="en">Secret moves, simultaneous reveal. Win 18 squares before your opponent does.</span></p>
   <div class="tbtn"><button class="btn big" id="play"><span class="L-hr">Igraj</span><span class="L-en" lang="en">Play</span></button><button class="btn gh" id="titletour"><span class="L-hr">Turnir</span><span class="L-en" lang="en">Tournament</span></button><button class="btn gh" id="titletut"><span class="L-hr">Kako se igra</span><span class="L-en" lang="en">How to play</span></button><button class="btn gh" id="titlerules"><span class="L-hr">Pravila igre</span><span class="L-en" lang="en">Rules</span></button><button class="btn gh" id="titlenews"><span class="L-hr">Novosti</span><span class="L-en" lang="en">What's new</span></button></div>
+  <p class="visits"><span id="visits" hidden><span class="L-hr">Aktivnih igrača: <b class="va"></b> · Posjeta danas: <b class="vd"></b></span><span class="L-en" lang="en">Active players: <b class="va"></b> · Visits today: <b class="vd"></b></span></span></p>
  </div>
 </div>
 <div class="ov" id="ov"><div class="card" id="card"></div></div>
@@ -1276,6 +1280,15 @@ $('play').focus();
  const tq=(new URLSearchParams(location.search).get('t')||'').toUpperCase(),ts=JSON.parse(store.get(TSAVE)||'null');
  if(ts&&/^https?:$/.test(location.protocol)){TOUR={conn:false,code:ts.code,token:ts.token};tourOpen()}
  if(tq){history.replaceState(null,'',location.pathname);if(!ts||ts.code!==tq){tf.code=tq;if(ts)tourForget()}tourShow()}}
+// ---- brojač igrača i posjeta ----
+if(/^https?:$/.test(location.protocol)){
+ const id=store.get('naslijepo-id')||Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+ store.set('naslijepo-id',id);
+ const hit=async()=>{if(document.hidden)return;
+  try{const r=await fetch('/visit?id='+id,{method:'POST'});if(!r.ok)throw 0;const d=await r.json();
+   document.querySelectorAll('.va').forEach(e=>e.textContent=d.active);document.querySelectorAll('.vd').forEach(e=>e.textContent=d.today);$('visits').hidden=false}
+  catch(e){$('visits').hidden=true}};
+ hit();setInterval(hit,30000);document.addEventListener('visibilitychange',hit)}
 window.__game={get S(){return S},get NET(){return NET},allowed,combos,randCombo,outcome,aiMove,clickSq,confirm,cfg,start,setLang,minRemoved,removedN,regions,duelConfirm,resolve,applyPicks,fresh,set S(v){S=v}};
 }
 </script>

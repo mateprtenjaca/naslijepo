@@ -66,6 +66,7 @@ Svaki novi `git push` na GitHub automatski ponovno objavi igru.
 
 - **Besplatni Render "zaspi"** nakon 15 minuta bez posjeta. Prvo otvaranje nakon toga traje oko minutu. Dok se igra, server je budan.
 - **Partije su u memoriji servera.** Kad se server ponovno pokrene (nova objava ili buđenje), nedovršene partije nestaju. Za igru s prijateljem to je u redu; ako jednom poželiš trajne partije i rang listu, dodaje se baza (npr. SQLite ili Postgres).
+- **Brojač posjeta** (naslovni zaslon) također je u memoriji: broj današnjih posjeta kreće od nule u ponoć i kad se server ponovno pokrene. Isti preglednik ponovno se broji tek nakon 30 minuta stanke.
 - Pokreći server samo s **jednim procesom** (bez `--workers`), jer su partije u memoriji.
 - Ako se veza prekine (npr. mobitel izgubi signal), stranica se sama ponovno spoji u istu partiju. Isto vrijedi ako osvježiš stranicu.
 - Kod partije su 4 slova. Prijatelj se može pridružiti i preko poveznice `https://tvoja-adresa/?p=KOD` (gumb **Kopiraj poveznicu**).
