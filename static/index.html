@@ -267,6 +267,8 @@ body.tut .side{flex-basis:auto;align-self:end}
 .pl .nm{font-size:12px}.pl .pt{font-size:24px}
 .tray{margin-top:6px}
 }
+</style>
+<style id="xmas">
 /* božićni izgled: borova zelena, crveni gumbi, lampice, snijeg; oznake u igri (--acc) ostaju iste */
 :root{--felt:#12402f;--felt2:#0a2c20;--lights:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='44'%3E%3Cpath d='M0 5Q60 33 120 5Q180 33 240 5' fill='none' stroke='%233b8a62' stroke-width='2.5'/%3E%3Crect x='17' y='13' width='6' height='5' fill='%232a5c43'/%3E%3Cellipse cx='20' cy='24' rx='5' ry='7' fill='%23e23b3b'/%3E%3Cellipse cx='18.5' cy='22' rx='1.3' ry='2.4' fill='%23fff' opacity='.6'/%3E%3Crect x='57' y='19' width='6' height='5' fill='%232a5c43'/%3E%3Cellipse cx='60' cy='30' rx='5' ry='7' fill='%23f4c04e'/%3E%3Cellipse cx='58.5' cy='28' rx='1.3' ry='2.4' fill='%23fff' opacity='.6'/%3E%3Crect x='97' y='13' width='6' height='5' fill='%232a5c43'/%3E%3Cellipse cx='100' cy='24' rx='5' ry='7' fill='%234fb3e8'/%3E%3Cellipse cx='98.5' cy='22' rx='1.3' ry='2.4' fill='%23fff' opacity='.6'/%3E%3Crect x='137' y='13' width='6' height='5' fill='%232a5c43'/%3E%3Cellipse cx='140' cy='24' rx='5' ry='7' fill='%235fcf7a'/%3E%3Cellipse cx='138.5' cy='22' rx='1.3' ry='2.4' fill='%23fff' opacity='.6'/%3E%3Crect x='177' y='19' width='6' height='5' fill='%232a5c43'/%3E%3Cellipse cx='180' cy='30' rx='5' ry='7' fill='%23e23b3b'/%3E%3Cellipse cx='178.5' cy='28' rx='1.3' ry='2.4' fill='%23fff' opacity='.6'/%3E%3Crect x='217' y='13' width='6' height='5' fill='%232a5c43'/%3E%3Cellipse cx='220' cy='24' rx='5' ry='7' fill='%23f4c04e'/%3E%3Cellipse cx='218.5' cy='22' rx='1.3' ry='2.4' fill='%23fff' opacity='.6'/%3E%3C/svg%3E");--drift:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='20'%3E%3Cpath d='M0 12V8Q14 1 32 5T70 4T108 5T140 8V12Q134 19 128 12Q118 15 108 12Q101 20 94 12Q74 15 60 12Q53 17 47 12Q36 15 26 12Q19 20 12 12Q6 14 0 12Z' fill='%23fff'/%3E%3C/svg%3E")}
 .table,#title{background:radial-gradient(120% 90% at 30% 0%,#1d5e44 0%,var(--felt) 45%,var(--felt2) 100%)}
@@ -288,6 +290,11 @@ body.tut .side{flex-basis:auto;align-self:end}
 @media(min-width:901px) and (min-height:521px){.table .snow{background:var(--lights) repeat-x top}.corner{top:52px}}
 @media(prefers-reduced-motion:reduce){.snow::before,.snow::after{animation:none}}
 </style>
+<script>
+// božićni izgled traje zaključno sa 6. 1. 2027. po hrvatskom vremenu
+const XMAS=Date.now()<Date.parse('2027-01-07T00:00:00+01:00');
+if(!XMAS)document.getElementById('xmas').remove();
+</script>
 </head>
 <body>
 <section class="band table">
@@ -491,7 +498,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const empty=()=>({c1:null,c2:null,t1:null,t2:null});
 // božićna kapica: ishodište je sredina krznenog ruba
-const hat=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})" stroke-width="3" stroke-linejoin="round"><path d="M-27-4C-22-30-4-42 14-38C28-35 36-22 37-8C30-18 24-20 20-19C25-14 27-9 27-4Z" fill="#cf2030" stroke="#6d0c16"/><rect x="-31" y="-9" width="62" height="15" rx="7.5" fill="#fff" stroke="#333"/><circle cx="37" cy="-4" r="8" fill="#fff" stroke="#333"/></g>`;
+const hat=(x,y,z)=>!XMAS?'':`<g transform="translate(${x} ${y}) scale(${z})" stroke-width="3" stroke-linejoin="round"><path d="M-27-4C-22-30-4-42 14-38C28-35 36-22 37-8C30-18 24-20 20-19C25-14 27-9 27-4Z" fill="#cf2030" stroke="#6d0c16"/><rect x="-31" y="-9" width="62" height="15" rx="7.5" fill="#fff" stroke="#333"/><circle cx="37" cy="-4" r="8" fill="#fff" stroke="#333"/></g>`;
 const svg=(col,k)=>{const f=col==='W'?'#f7f5ef':'#141414',st=col==='W'?'#111':'#e8e8e8';
  return `<svg viewBox="0 0 100 100">${sh(k)==='c'?`<circle cx="50" cy="50" r="42" fill="${f}" stroke="${st}" stroke-width="6"/>`+hat(50,14,1):`<polygon points="50,6 95,88 5,88" fill="${f}" stroke="${st}" stroke-width="6" stroke-linejoin="round"/>`+hat(50,20,.75)}</svg>`};
 // figure na naslovnoj slici
